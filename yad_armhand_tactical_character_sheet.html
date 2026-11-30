@@ -1,0 +1,3121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yad Armhand — Pit-Fighter's Ledger &amp; Character Sheet</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Crimson Pro & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'Times New Roman', 'serif'],
+            serif: ['Crimson Pro', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            iron: {
+              950: '#120d0a',
+              900: '#1a130e',
+              850: '#241b14',
+              800: '#2f231a',
+              700: '#423226',
+            },
+            vellum: {
+              light: '#f6edd9',
+              dark: '#ede0c4',
+              deep: '#e3d1ae',
+            },
+            brass: {
+              light: '#e2be58',
+              DEFAULT: '#c59b27',
+              dark: '#8a6016',
+            },
+            wax: {
+              light: '#b82828',
+              DEFAULT: '#8f1d1d',
+              dark: '#631111',
+            },
+            jade: {
+              light: '#297a4e',
+              DEFAULT: '#1e5b3a',
+              dark: '#143f28',
+            },
+            ink: {
+              DEFAULT: '#1f160f',
+              muted: '#4d3b2c',
+              soft: '#6b5440',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Wrought-Iron Tabletop & Parchment Textures */
+    body {
+      background-color: #120d0a;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 155, 39, 0.08) 0%, transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 2px, transparent 2px, transparent 8px);
+      color: #f6edd9;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    /* Aged Vellum Card Surface with Paper Grain & Soft Vignette */
+    .parchment-card {
+      position: relative;
+      background-color: #f6edd9;
+      background-image:
+        radial-gradient(ellipse at center, rgba(246, 237, 217, 0.35) 55%, rgba(138, 96, 22, 0.16) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.045'/%3E%3C/svg%3E");
+      color: #1f160f;
+      border: 1.5px solid #8a6016;
+      box-shadow:
+        inset 0 0 24px rgba(138, 96, 22, 0.15),
+        0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .parchment-subcard {
+      background-color: #ede0c4;
+      background-image: linear-gradient(180deg, rgba(255, 252, 244, 0.35) 0%, rgba(217, 198, 161, 0.25) 100%);
+      color: #1f160f;
+      border: 1px solid rgba(138, 96, 22, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Engraved Antique Brass Corner Accents */
+    .brass-corners::before,
+    .brass-corners::after {
+      content: '';
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-color: #c59b27;
+      pointer-events: none;
+    }
+    .brass-corners::before {
+      top: 4px;
+      left: 4px;
+      border-top: 2px solid #8a6016;
+      border-left: 2px solid #8a6016;
+      border-top-left-radius: 4px;
+    }
+    .brass-corners::after {
+      bottom: 4px;
+      right: 4px;
+      border-bottom: 2px solid #8a6016;
+      border-right: 2px solid #8a6016;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* Wax-Seal Crimson Pip & Button Styling */
+    .wax-seal-btn {
+      background: radial-gradient(circle at 35% 30%, #b32626, #8f1d1d 65%, #5c1010 100%);
+      border: 1.5px solid #c59b27;
+      color: #f6edd9;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .wax-seal-btn:hover {
+      background: radial-gradient(circle at 35% 30%, #c92d2d, #9e2020 65%, #691313 100%);
+    }
+
+    /* Tabular numerals helper */
+    .num-tab {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide scrollbar on horizontally scrollable mobile tab strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Mobile Viewport Overrides (<= 820px): Never stick the full header */
+    @media (max-width: 820px) {
+      #main-header {
+        position: relative !important;
+        top: auto !important;
+      }
+      #mobile-mini-hud-wrap {
+        display: block;
+      }
+    }
+    @media (min-width: 821px) {
+      #mobile-mini-hud-wrap,
+      #mobile-hud-show-pill {
+        display: none !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #1a130e; }
+    ::-webkit-scrollbar-thumb { background: #8a6016; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c59b27; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="pb-16 lg:pb-10 selection:bg-brass/30 selection:text-ink">
+
+  <!-- Toast Banner Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-16 lg:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- =======================================================================
+       SLIM, HIDEABLE MOBILE MINI-HUD BAR (<= 820px ONLY, MAX-HEIGHT 44PX)
+       ======================================================================= -->
+  <div id="mobile-mini-hud-wrap" class="sticky top-0 z-40">
+    <div id="mobile-mini-hud" class="h-[42px] max-h-[44px] bg-iron-950/95 backdrop-blur-md border-b border-brass-dark px-2.5 flex items-center justify-between gap-1.5 shadow-lg">
+      <!-- Compact Vitals -->
+      <div class="flex items-center gap-2 min-w-0 text-xs num-tab">
+        <span class="font-bold text-vellum-light truncate">
+          <span class="text-rose-300 font-display">HP</span> <span id="mini-hud-hp">94/94</span><span id="mini-hud-temp" class="text-emerald-300"></span>
+        </span>
+        <span class="text-iron-700">|</span>
+        <span class="font-bold text-vellum-light shrink-0">
+          <span class="text-brass-light font-display">AC</span> <span id="mini-hud-ac">16</span>
+        </span>
+        <span class="text-iron-700">|</span>
+        <span class="font-bold text-vellum-light shrink-0">
+          <span class="text-brass-light font-display">Mox</span> <span id="mini-hud-moxie">6/6</span>
+        </span>
+      </div>
+
+      <!-- Expand & Hide Buttons -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" id="mini-hud-expand-btn" onclick="toggleMobileHudDrawer()"
+          class="px-2 py-1 rounded-md bg-iron-850 hover:bg-iron-800 border border-brass-dark text-[11px] font-display font-bold text-brass-light leading-none">
+          ▾ Expand
+        </button>
+        <button type="button" onclick="setMobileHudHidden(true)" title="Hide Mini-HUD to reclaim full screen"
+          class="w-7 h-7 rounded-md bg-iron-850 hover:bg-wax-dark border border-iron-700 text-xs font-bold text-vellum-dark hover:text-vellum-light flex items-center justify-center leading-none">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Slide-Down Drawer from Mini-HUD -->
+    <div id="mobile-hud-drawer" class="hidden bg-iron-900/98 backdrop-blur-md border-b-2 border-brass px-3 py-2.5 shadow-2xl space-y-2.5">
+      <!-- Quick HP Stepper & Damage/Heal -->
+      <div class="flex flex-wrap items-center gap-1">
+        <button type="button" onclick="quickAdjustHp(-5)" class="px-2 py-1.5 rounded-lg bg-wax-dark text-[11px] num-tab font-bold text-vellum-light border border-wax-light/40">−5</button>
+        <button type="button" onclick="quickAdjustHp(-1)" class="px-2 py-1.5 rounded-lg bg-wax-dark text-[11px] num-tab font-bold text-vellum-light border border-wax-light/40">−1</button>
+        <button type="button" onclick="quickAdjustHp(1)" class="px-2 py-1.5 rounded-lg bg-jade-dark text-[11px] num-tab font-bold text-emerald-100 border border-jade-light/40">+1</button>
+        <button type="button" onclick="quickAdjustHp(5)" class="px-2 py-1.5 rounded-lg bg-jade-dark text-[11px] num-tab font-bold text-emerald-100 border border-jade-light/40">+5</button>
+        <input id="mini-hp-delta-input" type="number" min="1" placeholder="Amt"
+          class="w-12 bg-iron-950 border border-brass-dark rounded-lg px-1.5 py-1 text-center num-tab text-xs font-bold text-vellum-light" />
+        <button type="button" onclick="applyMiniHudDamage(false)" class="px-2 py-1.5 rounded-lg wax-seal-btn text-[11px] font-bold">Dmg</button>
+        <button type="button" onclick="applyMiniHudDamage(true)" class="px-2 py-1.5 rounded-lg bg-brass text-[11px] font-extrabold text-iron-950">−3 DR</button>
+        <button type="button" onclick="applyMiniHudHeal()" class="px-2 py-1.5 rounded-lg bg-jade text-[11px] font-bold text-vellum-light">Heal</button>
+      </div>
+
+      <!-- Quick Combat State Chips -->
+      <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+        <button type="button" id="mini-toggle-grappling" onclick="toggleCombatState('grappling')" class="py-1.5 px-2 rounded-lg border font-display font-bold truncate">🤼 Grapple</button>
+        <button type="button" id="mini-toggle-largeForm" onclick="toggleCombatState('largeForm')" class="py-1.5 px-2 rounded-lg border font-display font-bold truncate">🏔️ Large</button>
+        <button type="button" id="mini-toggle-digDeep" onclick="toggleCombatState('digDeep')" class="py-1.5 px-2 rounded-lg border font-display font-bold truncate">🪨 Dig Deep</button>
+        <button type="button" id="mini-toggle-bloodied" onclick="toggleCombatState('bloodied')" class="py-1.5 px-2 rounded-lg border font-display font-bold truncate">🩸 Bloodied</button>
+        <button type="button" id="mini-toggle-dbnoActive" onclick="toggleCombatState('dbnoActive')" class="py-1.5 px-2 rounded-lg border font-display font-bold truncate">🔥 DBNO</button>
+        <button type="button" id="mini-toggle-flameAblaze" onclick="toggleCombatState('flameAblaze')" class="py-1.5 px-2 rounded-lg border font-display font-bold truncate">🪓 Ablaze</button>
+      </div>
+
+      <!-- Quick Rest, Clock & JSON Actions -->
+      <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-iron-700">
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="advanceClock(6)" class="px-2 py-1 rounded-lg bg-brass text-[11px] font-display font-extrabold text-iron-950">+1 Rd</button>
+          <button type="button" onclick="openRestModal('short')" class="px-2 py-1 rounded-lg bg-jade text-[11px] font-display font-bold text-vellum-light">Short Rest</button>
+          <button type="button" onclick="openRestModal('long')" class="px-2 py-1 rounded-lg bg-jade-dark border border-brass/40 text-[11px] font-display font-bold text-vellum-light">Long Rest</button>
+        </div>
+        <button type="button" onclick="downloadJsonSave()" class="px-2 py-1 rounded-lg bg-iron-850 border border-brass-dark text-[11px] font-display font-bold text-brass-light">📜 JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiny Unobtrusive Floating Pill to Restore Mini-HUD When Hidden -->
+  <button type="button" id="mobile-hud-show-pill" onclick="setMobileHudHidden(false)"
+    class="hidden fixed bottom-3 right-3 z-40 px-2.5 py-1.5 rounded-full bg-iron-950/90 border border-brass text-[11px] font-display font-extrabold text-brass-light shadow-xl backdrop-blur-sm active:scale-95">
+    ▲ HUD
+  </button>
+
+  <!-- =======================================================================
+       WROUGHT-IRON & CHARRED MAHOGANY HEADER (STICKY ON DESKTOP, RELATIVE ON MOBILE)
+       ======================================================================= -->
+  <header id="main-header" class="sticky top-0 z-30 bg-iron-900/95 backdrop-blur-md border-b-2 border-brass-dark shadow-2xl">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5">
+
+      <!-- Top Row: Character Title, Size/Storage Status & Rest / JSON Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-iron-700">
+        <div class="flex items-center gap-3">
+          <!-- Wax Seal Crest -->
+          <div class="w-11 h-11 rounded-full wax-seal-btn flex items-center justify-center font-display font-black text-base tracking-wider shrink-0">
+            YA
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-display text-lg sm:text-2xl font-extrabold tracking-wide text-vellum-light drop-shadow">
+                Yad Armhand
+              </h1>
+              <span id="header-size-badge" class="px-2 py-0.5 text-[11px] font-display font-bold uppercase tracking-wider rounded-md bg-iron-850 text-brass-light border border-brass-dark">
+                Goliath • Medium
+              </span>
+              <span id="save-indicator" class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-sans font-semibold rounded-full bg-jade-dark/80 text-emerald-200 border border-jade-light">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="save-indicator-text">Ledger Saved</span>
+              </span>
+            </div>
+            <p class="text-sm text-vellum-dark/90 mt-0.5">
+              Pugilist 10 (<span class="text-brass-light font-semibold">Squared Circle</span>) • Wayfarer • Level 10 • Prof. <span class="num-tab font-bold text-brass-light">+4</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Rest & JSON Save/Load Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <button onclick="openRestModal('short')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-jade hover:bg-jade-light active:scale-[0.98] text-xs font-display font-bold tracking-wide text-vellum-light border border-emerald-400/30 shadow transition flex items-center gap-1.5">
+            <span>🔥</span><span>Short Rest</span>
+          </button>
+          <button onclick="openRestModal('long')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-jade-dark hover:bg-jade active:scale-[0.98] text-xs font-display font-bold tracking-wide text-vellum-light border border-brass/50 shadow transition flex items-center gap-1.5">
+            <span>🌙</span><span>Long Rest</span>
+          </button>
+          <button onclick="downloadJsonSave()" title="Download yad_armhand_save.json" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-brass hover:bg-brass-light active:scale-[0.98] text-xs font-display font-extrabold tracking-wide text-iron-950 border border-amber-200/50 shadow transition flex items-center gap-1">
+            <span>📜</span><span>Save JSON</span>
+          </button>
+          <button onclick="openJsonModal()" title="Load JSON file or paste save data" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-iron-850 hover:bg-iron-800 active:scale-[0.98] text-xs font-display font-bold tracking-wide text-brass-light border border-brass-dark shadow transition flex items-center gap-1">
+            <span>📂</span><span>Load JSON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Row: Core Vitals Bar (HP, Temp HP w/ Duration, AC, Speed, Save DC, Initiative) -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2.5 items-stretch">
+
+        <!-- HP & Temp HP Box -->
+        <div class="sm:col-span-6 lg:col-span-6 bg-iron-850 border border-brass-dark/80 rounded-xl p-2 flex flex-col justify-between gap-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Current / Effective Max HP (Click Max HP to Modify) -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-display text-xs font-extrabold uppercase tracking-wider text-rose-300">HP</span>
+              <input id="hp-current-input" type="number" min="0" max="94" value="94"
+                onchange="setHpDirectly(this.value)"
+                class="w-14 bg-iron-950 border border-wax-light rounded-lg px-1.5 py-0.5 text-center num-tab text-lg font-extrabold text-vellum-light focus:border-brass focus:outline-none" />
+              <span class="num-tab text-sm text-vellum-dark/80">/</span>
+              <button type="button" onclick="openMaxHpModal()" title="Modify Max HP (Temporary Bonus, Override, or Base Max HP)"
+                class="group inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-iron-950/90 hover:bg-iron-800 border border-brass-dark/80 hover:border-brass transition">
+                <strong id="hp-max-display" class="num-tab text-base font-extrabold text-vellum-light group-hover:text-brass-light">94</strong>
+                <span class="text-[11px] text-brass-light/80 group-hover:text-brass-light">✎</span>
+              </button>
+              <span id="header-bloodied-pill" class="hidden px-2 py-0.5 text-[10px] font-display font-extrabold uppercase tracking-wider rounded bg-wax text-vellum-light border border-brass animate-pulse">
+                🩸 Bloodied
+              </span>
+            </div>
+
+            <!-- Temp HP with Duration Label -->
+            <div class="flex items-center gap-1.5 bg-jade-dark/60 px-2 py-1 rounded-lg border border-jade-light/70">
+              <div class="flex flex-col leading-none">
+                <span class="font-display text-[10px] font-extrabold uppercase text-emerald-300">Temp HP</span>
+                <span id="temp-hp-duration-label" class="text-[10px] text-emerald-200/90 font-semibold mt-0.5">None</span>
+              </div>
+              <button onclick="adjustTempHp(-1)" class="w-6 h-6 rounded bg-iron-900 hover:bg-iron-800 text-emerald-200 font-bold text-xs border border-jade-light/40">−</button>
+              <input id="hp-temp-input" type="number" min="0" value="0"
+                onchange="setTempHpDirectly(this.value)"
+                class="w-10 bg-iron-950/70 rounded text-center num-tab text-sm font-extrabold text-emerald-300 focus:outline-none border border-jade-light/40" />
+              <button onclick="adjustTempHp(1)" class="w-6 h-6 rounded bg-iron-900 hover:bg-iron-800 text-emerald-200 font-bold text-xs border border-jade-light/40">+</button>
+            </div>
+          </div>
+
+          <!-- Remembered Original Max HP Indicator Badge (Visible when Max HP is modified or overridden) -->
+          <div id="max-hp-memory-badge" class="hidden flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-brass/15 border border-brass/50 text-xs">
+            <span id="max-hp-memory-text" class="num-tab font-bold text-brass-light">Original Max: 94</span>
+            <button type="button" onclick="resetMaxHpModifiers()" title="Reset Max HP modifiers back to Original Max HP"
+              class="px-2 py-0.5 rounded bg-iron-950 hover:bg-iron-800 border border-brass-dark text-[11px] font-display font-bold text-brass-light transition">
+              ↺ Reset
+            </button>
+          </div>
+
+          <!-- Quick Stepper (-5, -1, +1, +5) & Custom Damage / -3 DR / Heal Row -->
+          <div class="flex flex-wrap items-center gap-1">
+            <button onclick="quickAdjustHp(-5)" class="px-2 py-1 rounded-lg bg-wax-dark hover:bg-wax text-[11px] num-tab font-bold text-vellum-light border border-wax-light/50 transition">−5</button>
+            <button onclick="quickAdjustHp(-1)" class="px-2 py-1 rounded-lg bg-wax-dark hover:bg-wax text-[11px] num-tab font-bold text-vellum-light border border-wax-light/50 transition">−1</button>
+            <button onclick="quickAdjustHp(1)" class="px-2 py-1 rounded-lg bg-jade-dark hover:bg-jade text-[11px] num-tab font-bold text-emerald-100 border border-jade-light/50 transition">+1</button>
+            <button onclick="quickAdjustHp(5)" class="px-2 py-1 rounded-lg bg-jade-dark hover:bg-jade text-[11px] num-tab font-bold text-emerald-100 border border-jade-light/50 transition">+5</button>
+
+            <div class="h-4 w-px bg-iron-700 mx-0.5"></div>
+
+            <input id="hp-delta-input" type="number" min="1" placeholder="Amt"
+              class="w-12 sm:w-14 bg-iron-950 border border-brass-dark rounded-lg px-1.5 py-1 text-center num-tab text-xs font-bold text-vellum-light placeholder-vellum-dark/40 focus:border-brass focus:outline-none" />
+            <button onclick="applyDamage(false)" class="px-2 py-1 rounded-lg wax-seal-btn text-[11px] font-bold transition">
+              Dmg
+            </button>
+            <button onclick="applyDamage(true)" title="Reinforced Studded Leather: Reduce physical damage taken by 3"
+              class="px-2 py-1 rounded-lg bg-brass hover:bg-brass-light text-[11px] font-extrabold text-iron-950 border border-amber-200/40 transition">
+              Dmg (−3 DR)
+            </button>
+            <button onclick="applyHeal()" class="px-2 py-1 rounded-lg bg-jade hover:bg-jade-light text-[11px] font-bold text-vellum-light border border-emerald-400/30 transition">
+              Heal
+            </button>
+          </div>
+        </div>
+
+        <!-- Core Metric Tiles (AC, Speed, Grapple/Shove DC, Initiative & Hit Dice) -->
+        <div class="sm:col-span-6 lg:col-span-6 grid grid-cols-4 gap-1.5">
+          <!-- Armor Class -->
+          <div id="ac-card" class="bg-iron-850 border border-brass-dark/80 rounded-xl p-1.5 flex flex-col items-center justify-center text-center transition">
+            <span class="font-display text-[10px] font-bold uppercase tracking-wider text-brass-light">Armor Class</span>
+            <span id="stat-ac" class="num-tab text-xl sm:text-2xl font-extrabold text-vellum-light leading-tight">16</span>
+            <span id="stat-ac-sub" class="text-[10px] text-vellum-dark/80 leading-tight">15 Iron + 1 Ring</span>
+          </div>
+
+          <!-- Speed -->
+          <div id="speed-card" class="bg-iron-850 border border-brass-dark/80 rounded-xl p-1.5 flex flex-col items-center justify-center text-center transition">
+            <span class="font-display text-[10px] font-bold uppercase tracking-wider text-brass-light">Speed</span>
+            <span id="stat-speed" class="num-tab text-base sm:text-lg font-extrabold text-vellum-light leading-tight">35 ft.</span>
+            <span id="stat-speed-sub" class="text-[10px] text-vellum-dark/80 leading-tight">35 ft. Climb</span>
+          </div>
+
+          <!-- Grapple / Shove Save DC -->
+          <div class="bg-iron-850 border border-brass-dark/80 rounded-xl p-1.5 flex flex-col items-center justify-center text-center">
+            <span class="font-display text-[10px] font-bold uppercase tracking-wider text-brass-light">Save DC</span>
+            <span class="num-tab text-xl sm:text-2xl font-extrabold text-brass-light leading-tight">17</span>
+            <span class="text-[10px] text-vellum-dark/80 leading-tight">Grapple / Shove</span>
+          </div>
+
+          <!-- Initiative & Hit Dice -->
+          <div class="bg-iron-850 border border-brass-dark/80 rounded-xl p-1.5 flex flex-col items-center justify-center text-center">
+            <span class="font-display text-[10px] font-bold uppercase tracking-wider text-brass-light">Init / HD</span>
+            <span id="stat-init" class="num-tab text-lg sm:text-xl font-extrabold text-vellum-light leading-tight">+1</span>
+            <div class="flex items-center gap-1 mt-0.5">
+              <button onclick="adjustHitDice(-1)" class="w-4 h-4 rounded bg-iron-900 hover:bg-iron-800 text-[10px] font-bold text-brass-light border border-brass-dark/60 leading-none">−</button>
+              <span id="stat-hd" class="num-tab text-[10px] text-vellum-light font-semibold">10/10d10</span>
+              <button onclick="adjustHitDice(1)" class="w-4 h-4 rounded bg-iron-900 hover:bg-iron-800 text-[10px] font-bold text-brass-light border border-brass-dark/60 leading-none">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passive Defenses & Armor Reminder Strip -->
+      <div class="mt-2 pt-2 border-t border-iron-700/90 flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="px-2 py-0.5 rounded-md bg-brass/15 text-brass-light border border-brass/40 font-semibold">
+          🛡️ −3 Physical Damage Taken (Reinforced Studded Leather)
+        </span>
+        <span class="px-2 py-0.5 rounded-md bg-iron-850 text-vellum-light border border-brass-dark/60 font-medium">
+          💍 +1 All Saves (Ring of Protection)
+        </span>
+        <span id="passive-carry-badge" class="px-2 py-0.5 rounded-md bg-iron-850 text-vellum-dark border border-iron-700">
+          🏋️ Carry: 2,400 lb. (4,800 lb. Large)
+        </span>
+        <span class="px-2 py-0.5 rounded-md bg-iron-850 text-vellum-dark border border-iron-700">
+          🦘 Jump ×2 (Unmatched Athlete), 5 ft. run-up
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN WORKSPACE
+       ======================================================================= -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT COLUMN (Persistent on Desktop cols 1-4; Tabbed on Mobile):
+           ABILITIES, SAVES, SENSES & SKILLS -->
+      <section id="mobile-panel-stats" class="mobile-view-panel lg:col-span-4 space-y-4">
+        <!-- Ability Scores & Saving Throws Parchment Card -->
+        <div class="parchment-card brass-corners rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-ink">Ability Scores &amp; Saves</h2>
+            <span class="text-xs font-semibold text-ink-muted">Includes +1 Ring</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2" id="abilities-grid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Death Saves Bar -->
+          <div class="mt-3 pt-3 border-t border-brass-dark/40 flex items-center justify-between gap-2 text-xs">
+            <span class="font-display font-bold text-ink-muted uppercase tracking-wider text-[11px]">Death Saves</span>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-jade font-bold">Success</span>
+                <div id="death-succ-pips" class="flex gap-1"></div>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-wax font-bold">Failure</span>
+                <div id="death-fail-pips" class="flex gap-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Senses, Proficiencies & Languages Parchment Card -->
+        <div class="parchment-card brass-corners rounded-2xl p-4 space-y-2.5 text-sm">
+          <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-ink">Senses &amp; Proficiencies</h2>
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div class="parchment-subcard rounded-xl p-2">
+              <div class="font-display text-[10px] uppercase text-ink-muted font-bold">Passive Perc</div>
+              <div id="passive-perc" class="num-tab text-base font-extrabold text-ink mt-0.5">11</div>
+            </div>
+            <div class="parchment-subcard rounded-xl p-2">
+              <div class="font-display text-[10px] uppercase text-ink-muted font-bold">Passive Inv</div>
+              <div id="passive-inv" class="num-tab text-base font-extrabold text-ink mt-0.5">9</div>
+            </div>
+            <div class="parchment-subcard rounded-xl p-2">
+              <div class="font-display text-[10px] uppercase text-ink-muted font-bold">Passive Ins</div>
+              <div id="passive-ins" class="num-tab text-base font-extrabold text-ink mt-0.5">11</div>
+            </div>
+          </div>
+          <div class="space-y-1 text-ink pt-1 leading-snug">
+            <div><strong class="text-ink-muted">Senses:</strong> Darkvision 15 ft. <span class="text-xs text-ink-soft">(Dark Adaptation Helmet)</span></div>
+            <div><strong class="text-ink-muted">Armor:</strong> Light Armor</div>
+            <div><strong class="text-ink-muted">Weapons:</strong> Simple Weapons, Improvised Weapons</div>
+            <div><strong class="text-ink-muted">Tools:</strong> Darts (Gaming Set), Thieves' Tools</div>
+            <div><strong class="text-ink-muted">Languages:</strong> Common, Elvish, Giant</div>
+          </div>
+        </div>
+
+        <!-- All 18 Skills Parchment Card -->
+        <div class="parchment-card brass-corners rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-ink">Skills (18)</h2>
+            <span class="text-xs text-ink-muted font-semibold">⭐ Expertise • ● Prof</span>
+          </div>
+          <div id="skills-list" class="divide-y divide-brass-dark/25">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT WORKSPACE (Desktop cols 5-12):
+           ORGANIZED TOME TABS (Combat & Actions | Gear & Bindings | Build & Progression | Scratchpad & Custom) -->
+      <section class="lg:col-span-8 space-y-4">
+
+        <!-- Mobile / Tablet Horizontally Scrollable Navigation Tabs -->
+        <nav id="mobile-top-tabs" aria-label="Character Sheet Sections"
+          class="lg:hidden flex flex-nowrap overflow-x-auto whitespace-nowrap gap-1.5 bg-iron-900 p-1.5 rounded-2xl border border-brass-dark shadow-lg no-scrollbar">
+          <button type="button" onclick="setMobileView('combat')" data-mobile-nav="combat"
+            class="mobile-nav-btn min-h-[42px] px-3.5 rounded-xl font-display text-xs font-extrabold tracking-wide shrink-0 transition flex items-center gap-1.5">
+            <span>⚔️</span><span>Combat &amp; Actions</span>
+          </button>
+          <button type="button" onclick="setMobileView('stats')" data-mobile-nav="stats"
+            class="mobile-nav-btn min-h-[42px] px-3.5 rounded-xl font-display text-xs font-extrabold tracking-wide shrink-0 transition flex items-center gap-1.5">
+            <span>📊</span><span>Stats &amp; Skills</span>
+          </button>
+          <button type="button" onclick="setMobileView('gear')" data-mobile-nav="gear"
+            class="mobile-nav-btn min-h-[42px] px-3.5 rounded-xl font-display text-xs font-extrabold tracking-wide shrink-0 transition flex items-center gap-1.5">
+            <span>🎒</span><span>Gear &amp; Bindings</span>
+          </button>
+          <button type="button" onclick="setMobileView('build')" data-mobile-nav="build"
+            class="mobile-nav-btn min-h-[42px] px-3.5 rounded-xl font-display text-xs font-extrabold tracking-wide shrink-0 transition flex items-center gap-1.5">
+            <span>📖</span><span>Build &amp; Lv 1–10</span>
+          </button>
+          <button type="button" onclick="setMobileView('notes')" data-mobile-nav="notes"
+            class="mobile-nav-btn min-h-[42px] px-3.5 rounded-xl font-display text-xs font-extrabold tracking-wide shrink-0 transition flex items-center gap-1.5">
+            <span>✒️</span><span>Notes &amp; Custom</span>
+          </button>
+        </nav>
+
+        <!-- Desktop Tome Navigation Tabs -->
+        <div class="hidden lg:grid grid-cols-4 gap-2 bg-iron-900 p-1.5 rounded-2xl border border-brass-dark shadow-lg">
+          <button onclick="setMainTab('combat')" data-main-tab="combat"
+            class="main-tab-btn py-2 px-3 rounded-xl font-display text-xs font-extrabold tracking-wide transition flex items-center justify-center gap-1.5">
+            <span>⚔️</span><span>Combat &amp; Actions</span>
+          </button>
+          <button onclick="setMainTab('gear')" data-main-tab="gear"
+            class="main-tab-btn py-2 px-3 rounded-xl font-display text-xs font-extrabold tracking-wide transition flex items-center justify-center gap-1.5">
+            <span>🎒</span><span>Gear &amp; Bindings</span>
+          </button>
+          <button onclick="setMainTab('build')" data-main-tab="build"
+            class="main-tab-btn py-2 px-3 rounded-xl font-display text-xs font-extrabold tracking-wide transition flex items-center justify-center gap-1.5">
+            <span>📖</span><span>Build &amp; Progression</span>
+          </button>
+          <button onclick="setMainTab('notes')" data-main-tab="notes"
+            class="main-tab-btn py-2 px-3 rounded-xl font-display text-xs font-extrabold tracking-wide transition flex items-center justify-center gap-1.5">
+            <span>✒️</span><span>Scratchpad &amp; Custom</span>
+          </button>
+        </div>
+
+        <!-- ===================================================================
+             TAB 1: COMBAT & ACTIONS
+             =================================================================== -->
+        <div id="panel-combat" class="tome-panel space-y-4">
+
+          <!-- WROUGHT-IRON COMBAT STATE BAR & ROUND / TIMER TRACKER (COLLAPSIBLE ON MOBILE) -->
+          <div class="bg-iron-900 border-2 border-brass-dark rounded-2xl p-3 sm:p-4 shadow-xl space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" id="battle-states-toggle-btn" onclick="toggleBattleStatesPanel()"
+                class="flex items-center gap-2 text-left min-h-[36px] group">
+                <span id="battle-states-chevron" class="text-brass-light font-bold text-sm">▾</span>
+                <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-brass-light group-hover:text-vellum-light transition">
+                  ⚡ Battle States &amp; Clock
+                </h2>
+              </button>
+              <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                <span id="battle-states-compact-summary" class="text-[11px] num-tab font-semibold text-vellum-dark">
+                  Rd 0
+                </span>
+                <span id="d20-penalty-badge" class="px-2.5 py-0.5 rounded-md num-tab text-xs font-bold bg-iron-850 text-vellum-light border border-brass-dark">
+                  d20 Mod: +0
+                </span>
+              </div>
+            </div>
+
+            <div id="battle-states-body" class="space-y-3">
+
+              <!-- Interactive Round & Timer Tracker -->
+              <div class="bg-iron-850 border border-brass-dark/80 rounded-xl p-2.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="font-display text-xs font-bold uppercase tracking-wider text-brass-light">⏳ Encounter Clock:</span>
+                    <span id="clock-readout" class="num-tab text-sm font-extrabold text-vellum-light">Round 0 • 0m 0s</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="advanceClock(6)" class="px-2.5 py-1 rounded-lg bg-brass hover:bg-brass-light active:scale-95 text-xs font-display font-extrabold text-iron-950 transition">
+                      +1 Round (6s)
+                    </button>
+                    <button onclick="advanceClock(60)" class="px-2.5 py-1 rounded-lg bg-iron-900 hover:bg-iron-800 active:scale-95 text-xs font-display font-bold text-brass-light border border-brass-dark transition">
+                      +1 Min
+                    </button>
+                    <button onclick="resetClock()" class="px-2 py-1 rounded-lg bg-iron-900 hover:bg-iron-800 active:scale-95 text-xs font-semibold text-vellum-dark border border-iron-700 transition">
+                      Reset Clock
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Active Timed Buff Countdowns -->
+                <div id="active-timers-bar" class="flex flex-wrap gap-1.5 pt-1 border-t border-iron-700/70">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Exhaustion Level Stepper (DM Rule: -1 x Level to d20 rolls only) -->
+              <div class="bg-iron-850 border border-brass-dark/80 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-display text-xs font-bold text-vellum-light">Exhaustion Level</span>
+                    <span id="exhaustion-rule-summary" class="text-xs num-tab text-brass-light">0 (No penalty)</span>
+                  </div>
+                  <p class="text-xs text-vellum-dark/85">DM Rule: Subtracts <strong class="text-vellum-light">1 × Exhaustion Level</strong> from all d20 rolls only (no speed penalty).</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="changeExhaustion(-1)" class="w-9 h-9 rounded-xl bg-iron-900 hover:bg-iron-800 active:scale-95 border border-brass-dark font-extrabold text-base text-vellum-light">−</button>
+                  <span id="exhaustion-value" class="w-8 text-center num-tab text-lg font-extrabold text-brass-light">0</span>
+                  <button onclick="changeExhaustion(1)" class="w-9 h-9 rounded-xl bg-iron-900 hover:bg-iron-800 active:scale-95 border border-brass-dark font-extrabold text-base text-vellum-light">+</button>
+                </div>
+              </div>
+
+              <!-- 6 Interactive Combat State Toggles -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <!-- 1. Grappling -->
+                <button id="toggle-grappling" onclick="toggleCombatState('grappling')"
+                  class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between min-h-[66px]">
+                  <div class="flex items-center justify-between w-full gap-1">
+                    <span class="font-display text-xs font-bold">🤼 Grappling</span>
+                    <span id="state-dot-grappling" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+                  </div>
+                  <span class="text-[11px] opacity-90 leading-tight mt-1">+2 Half Cover AC/DEX &amp; Compression Lock</span>
+                </button>
+
+                <!-- 2. Large Form [10 min] -->
+                <button id="toggle-largeForm" onclick="toggleCombatState('largeForm')"
+                  class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between min-h-[66px]">
+                  <div class="flex items-center justify-between w-full gap-1">
+                    <span class="font-display text-xs font-bold">🏔️ Large Form</span>
+                    <span class="px-1.5 py-0.2 rounded bg-black/30 num-tab text-[10px] font-bold">10 min</span>
+                  </div>
+                  <span class="text-[11px] opacity-90 leading-tight mt-1">+10 ft. Speed (45 ft.), Size Large, Adv STR</span>
+                </button>
+
+                <!-- 3. Dig Deep [10 min] -->
+                <button id="toggle-digDeep" onclick="toggleCombatState('digDeep')"
+                  class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between min-h-[66px]">
+                  <div class="flex items-center justify-between w-full gap-1">
+                    <span class="font-display text-xs font-bold">🪨 Dig Deep</span>
+                    <span class="px-1.5 py-0.2 rounded bg-black/30 num-tab text-[10px] font-bold">10 min</span>
+                  </div>
+                  <span class="text-[11px] opacity-90 leading-tight mt-1">B/P/S Resist + Ignore Exh &lt; 6</span>
+                </button>
+
+                <!-- 4. Bloodied -->
+                <button id="toggle-bloodied" onclick="toggleCombatState('bloodied')"
+                  class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between min-h-[66px]">
+                  <div class="flex items-center justify-between w-full gap-1">
+                    <span class="font-display text-xs font-bold">🩸 Bloodied</span>
+                    <span id="bloodied-threshold-badge" class="px-1.5 py-0.2 rounded bg-black/30 num-tab text-[10px] font-bold">≤47 HP</span>
+                  </div>
+                  <span class="text-[11px] opacity-90 leading-tight mt-1">Unlocks 40 Temp HP &amp; Down But Not Out</span>
+                </button>
+
+                <!-- 5. Down But Not Out [1 min / 10 rounds] -->
+                <button id="toggle-dbnoActive" onclick="toggleCombatState('dbnoActive')"
+                  class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between min-h-[66px]">
+                  <div class="flex items-center justify-between w-full gap-1">
+                    <span class="font-display text-xs font-bold">🔥 Down Not Out</span>
+                    <span class="px-1.5 py-0.2 rounded bg-black/30 num-tab text-[10px] font-bold">1 min</span>
+                  </div>
+                  <span id="dbno-toggle-sub" class="text-[11px] opacity-90 leading-tight mt-1">+3 Dmg (3 + Exh) for 10 rounds</span>
+                </button>
+
+                <!-- 6. Flame Tongue Ablaze [Until BA/Stowed] -->
+                <button id="toggle-flameAblaze" onclick="toggleCombatState('flameAblaze')"
+                  class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between min-h-[66px]">
+                  <div class="flex items-center justify-between w-full gap-1">
+                    <span class="font-display text-xs font-bold">🪓 Axe Ablaze</span>
+                    <span class="px-1.5 py-0.2 rounded bg-black/30 num-tab text-[10px] font-bold">Until BA</span>
+                  </div>
+                  <span class="text-[11px] opacity-90 leading-tight mt-1">+2d6 Fire &amp; 40/40 ft. Bright/Dim Light</span>
+                </button>
+              </div>
+
+              <!-- Heroic Inspiration & Resistance Status Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button id="toggle-heroicInspiration" onclick="toggleCombatState('heroicInspiration')"
+                  class="px-3 py-1.5 rounded-xl border text-xs font-display font-bold transition flex items-center gap-2">
+                  <span>✨ Heroic Inspiration</span>
+                  <span id="heroic-status-text" class="text-[11px] uppercase">Off</span>
+                </button>
+                <span id="active-resist-banner" class="hidden px-2.5 py-1 rounded-lg bg-jade-dark text-emerald-200 border border-jade-light text-xs font-bold">
+                  🛡️ Resistance Active: Bludgeoning, Piercing, Slashing (10 Minutes)
+                </span>
+              </div>
+
+              <!-- Pinned Active Grapple Triggers Callout -->
+              <div id="grappling-pinned-callout" class="hidden bg-brass/15 border border-brass rounded-xl p-3 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-display text-xs font-extrabold uppercase tracking-wider text-brass-light">🤼 Active Grapple Triggers</span>
+                  <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light border border-brass-dark text-[11px] font-bold">⏳ Duration: While Grappling</span>
+                </div>
+                <p class="text-sm text-vellum-light">
+                  <strong class="text-brass-light">Compression Lock (Start of Each Turn, No Action):</strong> Deal <span id="compression-lock-dmg" class="num-tab font-bold text-white">1d10+5</span> Bludgeoning damage to each creature you have Grappled.
+                </p>
+                <p class="text-sm text-vellum-light">
+                  <strong class="text-brass-light">Meat Shield (Reaction, 1 Moxie • Instant):</strong> When a creature you aren't Grappling misses you with an attack roll, force it to reroll the same attack against a creature you are Grappling.
+                </p>
+              </div>
+            </div><!-- /#battle-states-body -->
+          </div>
+
+          <!-- RESOURCE PIPS & REST RECHARGES PARCHMENT CARD -->
+          <div class="parchment-card brass-corners rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-ink">Resource Pools &amp; Recharges</h2>
+              <span class="px-2.5 py-0.5 rounded-md bg-iron-900 border border-brass-dark num-tab text-xs font-bold text-brass-light">
+                Fisticuffs Die: 1d10
+              </span>
+            </div>
+
+            <!-- Moxie (6), Luck (4), Hill's Tumble (4) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <!-- Moxie Points -->
+              <div class="parchment-subcard rounded-xl p-2.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-display text-xs font-extrabold text-ink">Moxie Points</span>
+                  <span id="moxie-count-label" class="num-tab text-xs font-extrabold text-wax">6/6</span>
+                </div>
+                <div id="moxie-pips" class="flex items-center gap-1.5 flex-wrap"></div>
+                <span class="text-xs text-ink-muted mt-1.5">Recharges: Short or Long Rest</span>
+              </div>
+
+              <!-- Luck Points -->
+              <div class="parchment-subcard rounded-xl p-2.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-display text-xs font-extrabold text-ink">Luck Points</span>
+                  <span id="luck-count-label" class="num-tab text-xs font-extrabold text-jade">4/4</span>
+                </div>
+                <div id="luck-pips" class="flex items-center gap-1.5 flex-wrap"></div>
+                <span class="text-xs text-ink-muted mt-1.5">Recharges: Long Rest</span>
+              </div>
+
+              <!-- Hill's Tumble -->
+              <div class="parchment-subcard rounded-xl p-2.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-display text-xs font-extrabold text-ink">Hill's Tumble</span>
+                  <span id="hills-count-label" class="num-tab text-xs font-extrabold text-brass-dark">4/4</span>
+                </div>
+                <div id="hills-pips" class="flex items-center gap-1.5 flex-wrap"></div>
+                <span class="text-xs text-ink-muted mt-1.5">Instant (Prone Until Stood Up)</span>
+              </div>
+            </div>
+
+            <!-- Feature Recharge Pips & One-Tap Action Helpers -->
+            <div class="space-y-2 pt-1">
+              <!-- Bloodied But Unbowed (1/SR) -->
+              <div class="parchment-subcard rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input id="chk-bloodiedButUnbowed" type="checkbox" onchange="toggleRecharge('bloodiedButUnbowed')"
+                    class="w-4 h-4 rounded accent-wax cursor-pointer" />
+                  <div>
+                    <span class="font-display text-xs font-extrabold text-ink">Bloodied But Unbowed</span>
+                    <span class="ml-1 px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/SR</span>
+                    <span class="ml-1 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-jade/15 text-jade-dark border border-jade/40">⏳ Temp HP: Until Short Rest</span>
+                  </div>
+                </label>
+                <button onclick="triggerBloodiedButUnbowed()"
+                  class="px-2.5 py-1.5 rounded-lg wax-seal-btn text-xs font-bold transition">
+                  ⚡ Trigger Bloodied Unbowed
+                </button>
+              </div>
+
+              <!-- Dig Deep (1/LR) -->
+              <div class="parchment-subcard rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input id="chk-digDeep" type="checkbox" onchange="toggleRecharge('digDeep')"
+                    class="w-4 h-4 rounded accent-wax cursor-pointer" />
+                  <div>
+                    <span class="font-display text-xs font-extrabold text-ink">Dig Deep</span>
+                    <span class="ml-1 px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/LR</span>
+                    <span class="ml-1 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-brass/20 text-ink border border-brass-dark/40">⏳ 10 Minutes</span>
+                  </div>
+                </label>
+                <button onclick="restoreViaExhaustion('digDeep', 'Dig Deep')"
+                  class="px-2.5 py-1 rounded-lg bg-iron-900 hover:bg-iron-800 active:scale-95 text-xs font-semibold text-brass-light border border-brass-dark transition">
+                  +1 Exh → Restore Dig Deep
+                </button>
+              </div>
+
+              <!-- Shake It Off (1/LR) -->
+              <div class="parchment-subcard rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input id="chk-shakeItOff" type="checkbox" onchange="toggleRecharge('shakeItOff')"
+                    class="w-4 h-4 rounded accent-wax cursor-pointer" />
+                  <div>
+                    <span class="font-display text-xs font-extrabold text-ink">Shake It Off</span>
+                    <span class="ml-1 px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/LR</span>
+                    <span class="ml-1 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-brass/20 text-ink border border-brass-dark/40">⏳ Start of Turn (Instant Removal)</span>
+                  </div>
+                </label>
+                <button onclick="restoreViaExhaustion('shakeItOff', 'Shake It Off')"
+                  class="px-2.5 py-1 rounded-lg bg-iron-900 hover:bg-iron-800 active:scale-95 text-xs font-semibold text-brass-light border border-brass-dark transition">
+                  +1 Exh → Restore Shake It Off
+                </button>
+              </div>
+
+              <!-- 4 Additional 1/SR & 1/LR Checkboxes -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label class="parchment-subcard rounded-xl p-2.5 flex items-center justify-between cursor-pointer select-none">
+                  <div class="flex items-center gap-2">
+                    <input id="chk-swaggerStreak" type="checkbox" onchange="toggleRecharge('swaggerStreak')" class="w-4 h-4 rounded accent-wax" />
+                    <span class="font-display text-xs font-bold text-ink">Swagger Streak</span>
+                  </div>
+                  <span class="px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/SR</span>
+                </label>
+
+                <label class="parchment-subcard rounded-xl p-2.5 flex items-center justify-between cursor-pointer select-none">
+                  <div class="flex items-center gap-2">
+                    <input id="chk-largeForm" type="checkbox" onchange="toggleRecharge('largeForm')" class="w-4 h-4 rounded accent-wax" />
+                    <span class="font-display text-xs font-bold text-ink">Large Form (10 min)</span>
+                  </div>
+                  <span class="px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/LR</span>
+                </label>
+
+                <label class="parchment-subcard rounded-xl p-2.5 flex items-center justify-between cursor-pointer select-none">
+                  <div class="flex items-center gap-2">
+                    <input id="chk-downButNotOut" type="checkbox" onchange="toggleRecharge('downButNotOut')" class="w-4 h-4 rounded accent-wax" />
+                    <span class="font-display text-xs font-bold text-ink">Down But Not Out (1 min)</span>
+                  </div>
+                  <span class="px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/LR</span>
+                </label>
+
+                <label class="parchment-subcard rounded-xl p-2.5 flex items-center justify-between cursor-pointer select-none">
+                  <div class="flex items-center gap-2">
+                    <input id="chk-salvageHarness" type="checkbox" onchange="toggleRecharge('salvageHarness')" class="w-4 h-4 rounded accent-wax" />
+                    <span class="font-display text-xs font-bold text-ink">Salvage Harness (No Exh)</span>
+                  </div>
+                  <span class="px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/LR</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEAPONS & ATTACKS PARCHMENT CARD -->
+          <div class="parchment-card brass-corners rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-ink">Attacks &amp; Pugilist Weapons</h2>
+                <p class="text-xs text-ink-muted">2 Attacks per Action (Extra Attack) • Moxie-Fueled Fists: All Pugilist weapons deal normal damage <strong>or Force</strong></p>
+              </div>
+              <button onclick="openCustomModal('weapon')" class="px-2.5 py-1.5 rounded-xl bg-iron-900 hover:bg-iron-800 border border-brass-dark text-xs font-display font-bold text-brass-light transition shrink-0">
+                + Weapon
+              </button>
+            </div>
+
+            <div id="weapons-list" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- ACTION ECONOMY & FEATURES PARCHMENT CARD -->
+          <div class="parchment-card brass-corners rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-ink">Combat Features &amp; Durations</h2>
+              <button onclick="openCustomModal('feature')" class="px-2.5 py-1.5 rounded-xl bg-iron-900 hover:bg-iron-800 border border-brass-dark text-xs font-display font-bold text-brass-light transition shrink-0">
+                + Feature
+              </button>
+            </div>
+
+            <!-- Category Filter Pills & Search -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-1.5" id="feature-filters">
+                <button onclick="setFeatureFilter('all')" data-filter="all" class="feature-filter-btn px-2.5 py-1 rounded-lg text-xs font-display font-bold transition">All</button>
+                <button onclick="setFeatureFilter('action')" data-filter="action" class="feature-filter-btn px-2.5 py-1 rounded-lg text-xs font-display font-bold transition">Action</button>
+                <button onclick="setFeatureFilter('bonus')" data-filter="bonus" class="feature-filter-btn px-2.5 py-1 rounded-lg text-xs font-display font-bold transition">Bonus Action</button>
+                <button onclick="setFeatureFilter('reaction')" data-filter="reaction" class="feature-filter-btn px-2.5 py-1 rounded-lg text-xs font-display font-bold transition">Reaction</button>
+                <button onclick="setFeatureFilter('special')" data-filter="special" class="feature-filter-btn px-2.5 py-1 rounded-lg text-xs font-display font-bold transition">Special &amp; Passive</button>
+              </div>
+              <input id="feature-search" type="text" oninput="renderFeatures()" placeholder="Filter features or durations (e.g., Haymaker, Hard Knocks, 10 Minutes)..."
+                class="w-full bg-vellum-light border border-brass-dark/70 rounded-xl px-3 py-1.5 text-sm text-ink placeholder-ink-soft focus:border-wax focus:outline-none" />
+            </div>
+
+            <!-- Interactive Quick Roll Helpers -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button onclick="rollBraceUp()" class="p-2.5 rounded-xl bg-jade-dark hover:bg-jade border border-brass-dark text-left transition group">
+                <div class="font-display text-xs font-bold text-emerald-200">🎲 Roll Brace Up (1 Moxie)</div>
+                <div class="text-xs text-vellum-dark">Rolls 1d10 + 13 Temp HP • ⏳ 10 Minutes</div>
+              </button>
+              <button onclick="rollSwaggerStreak()" class="p-2.5 rounded-xl bg-iron-900 hover:bg-iron-800 border border-brass-dark text-left transition group">
+                <div class="font-display text-xs font-bold text-brass-light">🎲 Roll Swagger Streak (1/SR)</div>
+                <div class="text-xs text-vellum-dark">Rolls +1d10 on failed STR/DEX/CON check</div>
+              </button>
+            </div>
+
+            <div id="features-list" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 2: GEAR & BINDINGS
+             =================================================================== -->
+        <div id="panel-gear" class="tome-panel hidden space-y-4">
+          <div class="parchment-card brass-corners rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-sm font-extrabold uppercase tracking-wider text-ink">Equipment, Cold Gear &amp; Bindings</h2>
+                <p class="text-xs text-ink-muted">Attunement Slots: <strong>1/3</strong> (Ring of Protection) • Flame Tongue Handaxe requires <strong>no attunement</strong></p>
+              </div>
+              <button onclick="openCustomModal('item')" class="px-2.5 py-1.5 rounded-xl bg-iron-900 hover:bg-iron-800 border border-brass-dark text-xs font-display font-bold text-brass-light transition shrink-0">
+                + Add Item
+              </button>
+            </div>
+
+            <input id="gear-search" type="text" oninput="renderGear()" placeholder="Search items, escape DCs, cold rules, or durations..."
+              class="w-full bg-vellum-light border border-brass-dark/70 rounded-xl px-3 py-1.5 text-sm text-ink placeholder-ink-soft focus:border-wax focus:outline-none" />
+
+            <div id="gear-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 3: BUILD & PROGRESSION
+             =================================================================== -->
+        <div id="panel-build" class="tome-panel hidden space-y-4">
+          <!-- Species, Feats & Background Breakdown -->
+          <div class="parchment-card brass-corners rounded-2xl p-4 space-y-3">
+            <h2 class="font-display text-sm font-extrabold uppercase tracking-wider text-ink">Species Traits, Feats &amp; Origin</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm">
+              <div class="parchment-subcard rounded-xl p-3 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <h3 class="font-display text-xs font-extrabold text-ink">Goliath Species Traits (PHB-2024)</h3>
+                  <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light text-[10px] font-bold">Medium / Large</span>
+                </div>
+                <ul class="list-disc pl-4 space-y-1 text-ink">
+                  <li><strong>Giant Ancestry — Hill's Tumble (4/LR):</strong> On hit with attack roll dealing damage to Large or smaller creature, give Prone condition. <span class="font-semibold text-wax">[⏳ Instant (Prone Until Stood Up)]</span></li>
+                  <li><strong>Large Form (1/LR):</strong> Bonus Action to become Large; Adv on STR checks &amp; +10 ft. Speed (45 ft.). <span class="font-semibold text-wax">[⏳ 10 Minutes (or until ended)]</span></li>
+                  <li><strong>Powerful Build:</strong> Advantage on any ability check to end the Grappled condition; count as one size larger for carrying capacity. <span class="font-semibold text-ink-muted">[⏳ Passive]</span></li>
+                </ul>
+              </div>
+
+              <div class="parchment-subcard rounded-xl p-3 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <h3 class="font-display text-xs font-extrabold text-ink">Feats &amp; Wayfarer Point Buy</h3>
+                  <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light text-[10px] font-bold">0/27 Point Buy</span>
+                </div>
+                <ul class="list-disc pl-4 space-y-1 text-ink">
+                  <li><strong>Athlete (Lv. 4 ASI):</strong> +1 STR, <strong>35 ft. Climb Speed</strong>, <strong>Hop Up</strong> (stand from Prone with 5 ft. movement), and <strong>Jumping</strong> (running Long/High Jump after 5 ft.). <span class="font-semibold text-ink-muted">[⏳ Passive]</span></li>
+                  <li><strong>Ability Score Improvement (Lv. 8):</strong> +2 STR (reaching 20 STR).</li>
+                  <li><strong>Lucky (Wayfarer Origin Feat):</strong> 4 Luck Points/LR (Adv on D20 Test or Disadv on enemy attack roll). <span class="font-semibold text-wax">[⏳ Instant]</span></li>
+                  <li><strong>Point Buy &amp; Adjustments:</strong> Base STR 15 (+2 Lv8, +1 Athlete, +2 Other = 20), DEX 12, CON 15 (+1 Other = 16), INT 8, WIS 13, CHA 8 (+3 Wayfarer, −3 Other = 8).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Level 1-10 Pugilist Progression Table -->
+          <div class="parchment-card brass-corners rounded-2xl p-4 space-y-3">
+            <h2 class="font-display text-sm font-extrabold uppercase tracking-wider text-ink">Pugilist Class Progression (Levels 1–10)</h2>
+            <div class="space-y-2 text-sm">
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 1</span>
+                <div><strong>Core Pugilist Traits</strong> (Saves: STR/CON; Skills: Athletics, Intimidation; Tool: Darts; Armor: Light; Weapons: Simple &amp; Improvised), <strong>Fisticuffs</strong> (Bonus Action Unarmed Strike, Fisticuffs Die, Improved Improvisation — all improvised weapons have <strong>Sap</strong> mastery), <strong>Iron Chin</strong> (AC = 12 + CON mod in Light/no armor, no Shield).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 2</span>
+                <div><strong>Moxie</strong> (Moxie Points, <em>Brace Up</em>, <em>One-Two Punch</em>, <em>Stick and Move</em>), <strong>Bloodied But Unbowed</strong> (Reaction regain all Moxie + 40 Temp HP if Bloodied), <strong>Swagger Streak</strong> (+1d10 on failed STR/DEX/CON check, 1/SR).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 3</span>
+                <div><strong>Heavy Hitter</strong> (Unarmed hit deals Damage + Grapple or Shove), Subclass: <strong>Squared Circle — Groundwork</strong> (<em>Compression Lock</em>, <em>Inescapable</em>, <em>Stop and Drop</em> — deal Damage + both Grapple and Shove when not using mastery), <strong>Muscle Mass</strong> (Expertise in Athletics).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 4</span>
+                <div><strong>Ability Score Improvement</strong> → <em>Athlete</em> feat (+1 STR, 35 ft. Climb Speed, Hop Up, 5-ft. running jump), <strong>Dig Deep</strong> (Bonus Action: 10 min B/P/S Resistance + ignore Exhaustion &lt; 6; restorable by gaining 1 Exhaustion).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 5</span>
+                <div><strong>Extra Attack</strong> (2 attacks per Attack action), <strong>Haymaker</strong> (1 Moxie: max damage on hit and refund Moxie Point).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 6</span>
+                <div><strong>Moxie-Fueled Fists</strong> (Unarmed Strikes and Pugilist/improvised weapons deal Force or normal damage), <strong>Meat Shield</strong> (Half Cover while grappling + Reaction attack redirect for 1 Moxie).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 7</span>
+                <div><strong>Down But Not Out</strong> (1/LR: when using <em>Bloodied But Unbowed</em> while Bloodied, add 3 + Exhaustion levels to Unarmed &amp; Pugilist weapon damage for 1 minute).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 8</span>
+                <div><strong>Ability Score Improvement</strong> (+2 STR → 20).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 9</span>
+                <div><strong>School of Hard Knocks</strong> (Once per turn on hit: +1d12 Bonus Damage, <em>Endanger</em> [next hit deals max damage dice], or <em>Provoke</em> [Disadvantage against others until end of your next turn]).</div>
+              </div>
+              <div class="parchment-subcard rounded-xl p-2.5 flex gap-3 items-start">
+                <span class="px-2 py-0.5 rounded bg-iron-900 text-brass-light num-tab text-xs font-extrabold shrink-0">Lv 10</span>
+                <div><strong>Herculean</strong> (<em>Heavy Lifter</em>: 2× STR carry; <em>Pillar Breaker</em>: Unarmed Strikes auto-crit objects; <em>Unmatched Athlete</em>: 2× jump distance), <strong>Shake It Off</strong> (1/LR start of turn: remove 1 Exhaustion or end Blinded/Charmed/Deafened/Frightened/Paralyzed/Poisoned/Restrained/Stunned; restorable by gaining 1 Exhaustion).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 4: SESSION SCRATCHPAD & CUSTOM EDITOR
+             =================================================================== -->
+        <div id="panel-notes" class="tome-panel hidden space-y-4">
+          <div class="parchment-card brass-corners rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-sm font-extrabold uppercase tracking-wider text-ink">Pit-Fighter's Session Scratchpad</h2>
+                <p class="text-xs text-ink-muted">Track grappled foes, active durations, gold, DM rulings, and Waterdeep notes.</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openCustomModal('weapon')" class="px-2.5 py-1.5 rounded-xl bg-iron-900 hover:bg-iron-800 border border-brass-dark text-xs font-display font-bold text-brass-light transition">+ Weapon</button>
+                <button onclick="openCustomModal('feature')" class="px-2.5 py-1.5 rounded-xl bg-iron-900 hover:bg-iron-800 border border-brass-dark text-xs font-display font-bold text-brass-light transition">+ Feature</button>
+                <button onclick="openCustomModal('item')" class="px-2.5 py-1.5 rounded-xl bg-iron-900 hover:bg-iron-800 border border-brass-dark text-xs font-display font-bold text-brass-light transition">+ Item</button>
+              </div>
+            </div>
+
+            <textarea id="session-notes" rows="12" oninput="updateNotes(this.value)"
+              placeholder="Write session notes, grappled enemies, loot, or custom reminders here..."
+              class="w-full bg-vellum-light border border-brass-dark/70 rounded-xl p-3 text-base text-ink placeholder-ink-soft leading-relaxed focus:border-wax focus:outline-none resize-y"></textarea>
+
+            <div class="pt-2 border-t border-brass-dark/30 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+              <span>Use <strong>Save JSON</strong> in the header to export your ledger + notes to a file for your phone or laptop.</span>
+              <button onclick="openJsonModal()" class="px-3 py-1.5 rounded-xl bg-brass hover:bg-brass-light text-xs font-display font-extrabold text-iron-950 transition">
+                Open JSON Save / Load Manager
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       MODAL: MODIFY MAX HP (D&D BEYOND STYLE)
+       ======================================================================= -->
+  <div id="max-hp-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card brass-corners rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-brass-dark/40 pb-2.5">
+        <div>
+          <h3 class="font-display text-base font-extrabold text-ink">❤️ Modify Maximum Hit Points</h3>
+          <p class="text-xs text-ink-muted">Track temporary Max HP buffs/drains while remembering Yad's original Max HP.</p>
+        </div>
+        <button onclick="closeMaxHpModal()" class="w-8 h-8 rounded-lg bg-iron-900 hover:bg-iron-800 text-brass-light font-bold">✕</button>
+      </div>
+
+      <!-- Live Effective vs. Remembered Original Readout -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="parchment-subcard rounded-xl p-3 text-center">
+          <div class="font-display text-[10px] uppercase font-bold text-ink-muted">Effective Max HP</div>
+          <div id="modal-effective-max-readout" class="num-tab text-2xl font-extrabold text-wax mt-0.5">94</div>
+          <div id="modal-max-status-readout" class="text-[11px] font-semibold text-ink-muted mt-0.5">Unmodified</div>
+        </div>
+        <div class="parchment-subcard rounded-xl p-3 text-center">
+          <div class="font-display text-[10px] uppercase font-bold text-ink-muted">Original (Base) Max HP</div>
+          <div id="modal-original-max-readout" class="num-tab text-2xl font-extrabold text-ink mt-0.5">94</div>
+          <div class="text-[11px] font-semibold text-jade-dark mt-0.5">Permanent Baseline</div>
+        </div>
+      </div>
+
+      <!-- 1. Temporary Max HP Modifier (+/-) -->
+      <div class="parchment-subcard rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="modal-max-hp-bonus" class="font-display text-xs font-extrabold text-ink">Max HP Modifier (+/−)</label>
+          <span class="text-[11px] text-ink-muted">Spells (Aid) or Life Drain</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="stepModalMaxHpBonus(-5)" class="px-2.5 py-1.5 rounded-lg bg-wax-dark hover:bg-wax text-xs num-tab font-bold text-vellum-light border border-brass-dark">−5</button>
+          <button type="button" onclick="stepModalMaxHpBonus(-1)" class="px-2.5 py-1.5 rounded-lg bg-wax-dark hover:bg-wax text-xs num-tab font-bold text-vellum-light border border-brass-dark">−1</button>
+          <input id="modal-max-hp-bonus" type="number" value="0" oninput="previewMaxHpModal()"
+            class="flex-1 min-w-0 bg-vellum-light border border-brass-dark rounded-lg px-2 py-1.5 text-center num-tab text-sm font-extrabold text-ink focus:border-wax focus:outline-none" />
+          <button type="button" onclick="stepModalMaxHpBonus(1)" class="px-2.5 py-1.5 rounded-lg bg-jade-dark hover:bg-jade text-xs num-tab font-bold text-emerald-100 border border-brass-dark">+1</button>
+          <button type="button" onclick="stepModalMaxHpBonus(5)" class="px-2.5 py-1.5 rounded-lg bg-jade-dark hover:bg-jade text-xs num-tab font-bold text-emerald-100 border border-brass-dark">+5</button>
+        </div>
+      </div>
+
+      <!-- 2. Override Max HP (Optional) -->
+      <div class="parchment-subcard rounded-xl p-3 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label for="modal-max-hp-override" class="font-display text-xs font-extrabold text-ink">Override Max HP (Optional)</label>
+          <button type="button" onclick="clearModalMaxHpOverride()" class="text-[11px] font-display font-bold text-wax hover:underline">Clear Override</button>
+        </div>
+        <input id="modal-max-hp-override" type="number" min="1" placeholder="Leave empty for no override" oninput="previewMaxHpModal()"
+          class="w-full bg-vellum-light border border-brass-dark rounded-lg px-3 py-1.5 num-tab text-sm font-bold text-ink placeholder-ink-soft focus:border-wax focus:outline-none" />
+      </div>
+
+      <!-- 3. Base / Original Max HP (Permanent) -->
+      <div class="parchment-subcard rounded-xl p-3 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label for="modal-base-max-hp" class="font-display text-xs font-extrabold text-ink">Base / Original Max HP</label>
+          <span class="text-[11px] text-ink-muted">Update only on Level Up / CON change</span>
+        </div>
+        <input id="modal-base-max-hp" type="number" min="1" value="94" oninput="previewMaxHpModal()"
+          class="w-full bg-vellum-light border border-brass-dark rounded-lg px-3 py-1.5 num-tab text-sm font-bold text-ink focus:border-wax focus:outline-none" />
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-brass-dark/40">
+        <button id="modal-reset-max-hp-btn" type="button" onclick="resetMaxHpModifiers(true)"
+          class="px-3 py-2 rounded-xl wax-seal-btn text-xs font-display font-bold transition">
+          ↺ Reset Modifiers (Back to 94)
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeMaxHpModal()" class="px-3 py-2 rounded-xl bg-vellum-deep hover:bg-brass/20 border border-brass-dark text-xs font-display font-bold text-ink">Cancel</button>
+          <button type="button" onclick="saveMaxHpModal()" class="px-4 py-2 rounded-xl bg-jade hover:bg-jade-light text-xs font-display font-extrabold text-vellum-light border border-emerald-300/30">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: JSON SAVE / LOAD & BACKUP MANAGER
+       ======================================================================= -->
+  <div id="json-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card brass-corners rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-brass-dark/40 pb-2.5">
+        <div>
+          <h3 class="font-display text-base font-extrabold text-ink">📜 Ledger Save &amp; Load (JSON)</h3>
+          <p class="text-xs text-ink-muted">Transfer Yad's state &amp; notes between phone, laptop, or Google Sites.</p>
+        </div>
+        <button type="button" onclick="closeJsonModal()" class="w-8 h-8 rounded-lg bg-iron-900 hover:bg-iron-800 text-brass-light font-bold">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="downloadJsonSave()" class="px-3 py-1.5 rounded-xl bg-brass hover:bg-brass-light text-xs font-display font-extrabold text-iron-950 border border-brass-dark">
+          ⬇️ Download .json
+        </button>
+        <button type="button" onclick="copyJsonSave()" class="px-3 py-1.5 rounded-xl bg-iron-900 hover:bg-iron-800 text-xs font-display font-bold text-brass-light border border-brass-dark">
+          📋 Copy JSON
+        </button>
+        <label class="px-3 py-1.5 rounded-xl bg-jade hover:bg-jade-light text-xs font-display font-bold text-vellum-light cursor-pointer">
+          ⬆️ Upload .json
+          <input type="file" accept=".json,application/json" onchange="handleJsonFileUpload(event)" class="hidden" />
+        </label>
+      </div>
+
+      <textarea id="json-textarea" rows="8"
+        class="w-full bg-vellum-light border border-brass-dark rounded-xl p-2.5 num-tab text-xs text-ink focus:border-wax focus:outline-none"></textarea>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-brass-dark/40">
+        <div id="reset-confirm-wrapper"></div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeJsonModal()" class="px-3 py-1.5 rounded-xl bg-vellum-deep border border-brass-dark text-xs font-display font-bold text-ink">Close</button>
+          <button type="button" onclick="importPastedJson()" class="px-4 py-1.5 rounded-xl bg-jade hover:bg-jade-light text-xs font-display font-extrabold text-vellum-light">Load Pasted JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: REST CONFIRMATION
+       ======================================================================= -->
+  <div id="rest-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card brass-corners rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-brass-dark/40 pb-2.5">
+        <h3 id="rest-modal-title" class="font-display text-base font-extrabold text-ink">Take a Rest</h3>
+        <button onclick="closeRestModal()" class="w-8 h-8 rounded-lg bg-iron-900 hover:bg-iron-800 text-brass-light font-bold">✕</button>
+      </div>
+      <p id="rest-modal-desc" class="text-sm text-ink leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeRestModal()" class="px-3.5 py-2 rounded-xl bg-vellum-deep hover:bg-brass/20 border border-brass-dark text-xs font-display font-bold text-ink">Cancel</button>
+        <button id="rest-modal-confirm-btn" class="px-4 py-2 rounded-xl bg-jade hover:bg-jade-light text-xs font-display font-extrabold text-vellum-light border border-emerald-300/30">Confirm Rest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: ADD / EDIT CUSTOM WEAPON, FEATURE OR ITEM
+       ======================================================================= -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card brass-corners rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-brass-dark/40 pb-2.5">
+        <h3 id="custom-modal-title" class="font-display text-base font-extrabold text-ink">Add Custom Entry</h3>
+        <button onclick="closeCustomModal()" class="w-8 h-8 rounded-lg bg-iron-900 hover:bg-iron-800 text-brass-light font-bold">✕</button>
+      </div>
+      <div id="custom-modal-fields" class="space-y-3 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-brass-dark/40">
+        <button onclick="closeCustomModal()" class="px-3.5 py-2 rounded-xl bg-vellum-deep hover:bg-brass/20 border border-brass-dark text-xs font-display font-bold text-ink">Cancel</button>
+        <button onclick="saveCustomEntry()" class="px-4 py-2 rounded-xl bg-brass hover:bg-brass-light text-xs font-display font-extrabold text-iron-950 border border-brass-dark">Save to Ledger</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SANDBOX-SAFE STORAGE WRAPPER (GOOGLE SITES IFRAME COMPATIBLE)
+       ========================================================================= */
+    const STORAGE_KEY = 'yad_armhand_fantasy_ledger_v2';
+    let inMemoryStorageFallback = null;
+    let isUsingMemoryFallback = false;
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (err) {
+        isUsingMemoryFallback = true;
+        return inMemoryStorageFallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+        return true;
+      } catch (err) {
+        isUsingMemoryFallback = true;
+        inMemoryStorageFallback = value;
+        return false;
+      }
+    }
+
+    /* =========================================================================
+       2. DEFAULT CHARACTER DATA (YAD ARMHAND — LEVEL 10)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      meta: {
+        name: 'Yad Armhand',
+        species: 'Goliath',
+        creatureType: 'Humanoid',
+        baseSize: 'Medium',
+        className: 'Pugilist 10',
+        subclass: 'Squared Circle',
+        background: 'Wayfarer',
+        level: 10,
+        profBonus: 4
+      },
+      hp: {
+        current: 94,
+        baseMaxHp: 94,
+        maxHpBonus: 0,
+        maxHpOverride: null,
+        temp: 0,
+        tempDuration: 'None', // 'None' | '10 Minutes (Brace Up)' | 'Until Short Rest (Bloodied)' | 'Manual'
+        hitDiceCurrent: 10,
+        hitDiceMax: 10,
+        deathSuccess: 0,
+        deathFail: 0
+      },
+      combat: {
+        exhaustion: 0,
+        grappling: false,
+        digDeep: false,
+        bloodied: false,
+        dbnoActive: false,
+        largeForm: false,
+        flameAblaze: false,
+        heroicInspiration: false,
+        clockSeconds: 0,
+        timers: {
+          largeFormSec: 0,
+          digDeepSec: 0,
+          dbnoSec: 0,
+          braceUpTempSec: 0
+        }
+      },
+      resources: {
+        moxieCurrent: 6,
+        moxieMax: 6,
+        luckCurrent: 4,
+        luckMax: 4,
+        hillsTumbleCurrent: 4,
+        hillsTumbleMax: 4
+      },
+      recharges: {
+        bloodiedButUnbowed: false,
+        swaggerStreak: false,
+        largeForm: false,
+        digDeep: false,
+        shakeItOff: false,
+        downButNotOut: false,
+        salvageHarness: false
+      },
+      ui: {
+        mobileHudHidden: false,
+        mobileDrawerOpen: false,
+        battleStatesOpen: null
+      },
+      abilities: [
+        { key: 'STR', name: 'Strength', score: 20, mod: 5, saveBonus: 10, saveProf: true, breakdown: 'Base 15 +2 Lv8 ASI +1 Athlete +2 Other' },
+        { key: 'DEX', name: 'Dexterity', score: 12, mod: 1, saveBonus: 2, saveProf: false, breakdown: 'Base 12 (+1 Ring on save)' },
+        { key: 'CON', name: 'Constitution', score: 16, mod: 3, saveBonus: 8, saveProf: true, breakdown: 'Base 15 +1 Other (+1 Ring on save)' },
+        { key: 'INT', name: 'Intelligence', score: 8, mod: -1, saveBonus: 0, saveProf: false, breakdown: 'Base 8 (+1 Ring on save)' },
+        { key: 'WIS', name: 'Wisdom', score: 13, mod: 1, saveBonus: 2, saveProf: false, breakdown: 'Base 13 (+1 Ring on save)' },
+        { key: 'CHA', name: 'Charisma', score: 8, mod: -1, saveBonus: 0, saveProf: false, breakdown: 'Base 8 +3 Wayfarer −3 Other' }
+      ],
+      skills: [
+        { name: 'Acrobatics', ability: 'DEX', bonus: 5, prof: 'prof', note: 'Adv to end Grappled (Powerful Build)' },
+        { name: 'Animal Handling', ability: 'WIS', bonus: 1, prof: 'none', note: '' },
+        { name: 'Arcana', ability: 'INT', bonus: -1, prof: 'none', note: '' },
+        { name: 'Athletics', ability: 'STR', bonus: 13, prof: 'exp', note: 'Adv to end Grappled (Powerful Build)' },
+        { name: 'Deception', ability: 'CHA', bonus: -1, prof: 'none', note: '' },
+        { name: 'History', ability: 'INT', bonus: -1, prof: 'none', note: '' },
+        { name: 'Insight', ability: 'WIS', bonus: 1, prof: 'none', note: '' },
+        { name: 'Intimidation', ability: 'STR', bonus: 9, prof: 'prof', note: 'Uses STR instead of CHA' },
+        { name: 'Investigation', ability: 'INT', bonus: -1, prof: 'none', note: '' },
+        { name: 'Medicine', ability: 'WIS', bonus: 1, prof: 'none', note: '' },
+        { name: 'Nature', ability: 'INT', bonus: -1, prof: 'none', note: '' },
+        { name: 'Perception', ability: 'WIS', bonus: 1, prof: 'none', note: '' },
+        { name: 'Performance', ability: 'CHA', bonus: -1, prof: 'none', note: '' },
+        { name: 'Persuasion', ability: 'CHA', bonus: -1, prof: 'none', note: '' },
+        { name: 'Religion', ability: 'INT', bonus: -1, prof: 'none', note: '' },
+        { name: 'Sleight of Hand', ability: 'DEX', bonus: 5, prof: 'prof', note: '' },
+        { name: 'Stealth', ability: 'DEX', bonus: 1, prof: 'none', note: '' },
+        { name: 'Survival', ability: 'WIS', bonus: 1, prof: 'none', note: '' }
+      ],
+      weapons: [
+        {
+          id: 'w_unarmed',
+          name: 'Unarmed Strike',
+          reach: '5 ft. Reach',
+          toHit: 9,
+          damageDice: '1d10+5',
+          damageType: 'Bludgeoning or Force',
+          duration: 'Instant (Grapple/Prone Until Escaped)',
+          tags: ['Pugilist', 'Moxie-Fueled', 'Heavy Hitter', 'Stop & Drop'],
+          notes: 'Choose Damage, Grapple (DC 17), or Shove (DC 17). Heavy Hitter + Stop & Drop: On a hit without using a mastery property, deal Damage AND apply BOTH Grapple and Shove.',
+          isCustom: false
+        },
+        {
+          id: 'w_handaxe',
+          name: 'Flame Tongue Handaxe',
+          reach: '5 ft. / 20 (60) ft.',
+          toHit: 9,
+          damageDice: '1d10+5',
+          damageType: 'Slashing or Force',
+          duration: 'Until BA / Dropped / Stowed',
+          tags: ['Pugilist', 'Simple', 'Light', 'Thrown', 'Vex', 'No Attunement'],
+          notes: 'Pugilist weapon (1d10+5 Slashing or Force). Bonus Action + command word ignites (+2d6 Fire, 40 ft. Bright + 40 ft. Dim Light) until Bonus Action, dropped, stowed, or sheathed. Vex: Adv on next attack before end of next turn.',
+          isCustom: false
+        },
+        {
+          id: 'w_javelin',
+          name: 'Silvered Javelin',
+          reach: '5 ft. / 30 (120) ft.',
+          toHit: 9,
+          damageDice: '1d10+5',
+          damageType: 'Piercing or Force',
+          duration: 'Until Start of Next Turn (Slow)',
+          tags: ['Pugilist', 'Simple Melee', 'Silvered', 'Thrown', 'Slow'],
+          notes: 'Qualifies as a Simple Melee Pugilist weapon (1d10+5 Piercing or Force). Slow Mastery: Target Speed reduced by 10 ft. until start of your next turn.',
+          isCustom: false
+        },
+        {
+          id: 'w_chain',
+          name: 'Chain (Improvised Pugilist Weapon)',
+          reach: '10 ft. Reach (DM Ruling)',
+          toHit: 9,
+          damageDice: '1d10+5',
+          damageType: 'Bludgeoning or Force',
+          duration: 'Until Target\'s Next Attack (Sap)',
+          tags: ['Pugilist', 'Improvised', '10 ft. Reach', 'Mastery: Sap'],
+          notes: 'DM approved 10 ft. Reach. Fisticuffs (Improved Improvisation) grants Sap mastery to all improvised weapons: target has Disadvantage on its next attack roll before start of your next turn.',
+          isCustom: false
+        }
+      ],
+      features: [
+        {
+          id: 'f_extra_attack',
+          name: 'Extra Attack',
+          category: 'action',
+          cost: 'Action',
+          duration: 'Instant',
+          summary: 'Attack twice instead of once whenever you take the Attack action on your turn.',
+          isCustom: false
+        },
+        {
+          id: 'f_hills_tumble',
+          name: "Hill's Tumble (Hill Giant Ancestry)",
+          category: 'action',
+          cost: '4 / Long Rest',
+          duration: 'Instant (Prone Until Stood Up)',
+          summary: 'When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give it the Prone condition.',
+          isCustom: false
+        },
+        {
+          id: 'f_ba_unarmed',
+          name: 'Bonus Action Unarmed Strike (Fisticuffs)',
+          category: 'bonus',
+          cost: 'Bonus Action',
+          duration: 'Instant',
+          summary: 'Make 1 Unarmed Strike (1d10+5 Bludgeoning or Force) while unarmed or wielding only Pugilist weapons, wearing Light or no armor, and no Shield.',
+          isCustom: false
+        },
+        {
+          id: 'f_onetwo',
+          name: 'One-Two Punch',
+          category: 'bonus',
+          cost: 'Bonus Action • 1 Moxie',
+          duration: 'Instant',
+          summary: 'Expend 1 Moxie Point to make two Unarmed Strikes (1d10+5 Bludgeoning or Force each) as a Bonus Action.',
+          isCustom: false
+        },
+        {
+          id: 'f_stickmove',
+          name: 'Stick and Move',
+          category: 'bonus',
+          cost: 'Bonus Action • 1 Moxie',
+          duration: 'Instant / End of Turn',
+          summary: 'Expend 1 Moxie Point to make 1 Unarmed Strike (1d10+5 Bludgeoning or Force) and take the Dash or Disengage action.',
+          isCustom: false
+        },
+        {
+          id: 'f_braceup',
+          name: 'Brace Up',
+          category: 'bonus',
+          cost: 'Bonus Action • 1 Moxie',
+          duration: '10 Minutes (100 Rounds)',
+          summary: 'Roll Fisticuffs die (1d10) + 13 (Level 10 + CON 3) to gain Temp HP that vanish after 10 minutes.',
+          isCustom: false
+        },
+        {
+          id: 'f_digdeep',
+          name: 'Dig Deep',
+          category: 'bonus',
+          cost: 'Bonus Action • 1 / LR',
+          duration: '10 Minutes (100 Rounds)',
+          summary: 'Gain Resistance to Bludgeoning, Piercing, and Slashing damage and ignore the effects of Exhaustion levels less than 6. Can gain 1 Exhaustion level (no action) to restore use.',
+          isCustom: false
+        },
+        {
+          id: 'f_largeform',
+          name: 'Large Form (Goliath)',
+          category: 'bonus',
+          cost: 'Bonus Action • 1 / LR',
+          duration: '10 Minutes (or until ended)',
+          summary: 'Change size to Large (if space permits), gaining Advantage on Strength checks and +10 ft. Speed (45 ft.). End early with no action required.',
+          isCustom: false
+        },
+        {
+          id: 'f_bloodied_unbowed',
+          name: 'Bloodied But Unbowed',
+          category: 'reaction',
+          cost: 'Reaction • 1 / SR',
+          duration: 'Instant (Temp HP: Until Short Rest)',
+          summary: 'When you take damage, regain all expended Moxie Points. If Bloodied when taking this Reaction, also gain 40 Temp HP (4 × Level) that vanish on a Short Rest.',
+          isCustom: false
+        },
+        {
+          id: 'f_meatshield_react',
+          name: 'Meat Shield (Attack Redirect)',
+          category: 'reaction',
+          cost: 'Reaction • 1 Moxie',
+          duration: 'Instant',
+          summary: 'When a creature you aren’t Grappling misses you with an attack roll, force it to make the same attack with a new roll against a creature you are Grappling.',
+          isCustom: false
+        },
+        {
+          id: 'f_hardknocks',
+          name: 'School of Hard Knocks (1 / Turn)',
+          category: 'special',
+          cost: 'Special • Once per Turn',
+          duration: 'Instant / Until Hit / End of Next Turn',
+          summary: 'On hit with Unarmed Strike or Pugilist weapon, choose one: (1) Bonus Damage: +1d12 same damage type [Instant]; (2) Endanger: forgo +1d12 so next attack hitting target deals max damage dice [Until Hit]; (3) Provoke: forgo +1d12 so target has Disadvantage on attacks vs. creatures other than you [Until End of Your Next Turn].',
+          isCustom: false
+        },
+        {
+          id: 'f_haymaker',
+          name: 'Haymaker',
+          category: 'special',
+          cost: 'Special • 1 Moxie',
+          duration: 'Instant (Current Attack)',
+          summary: 'When attacking with an Unarmed Strike or Pugilist weapon, expend 1 Moxie Point: on a hit, regain the expended Moxie Point and deal maximum damage with that attack.',
+          isCustom: false
+        },
+        {
+          id: 'f_compression',
+          name: 'Compression Lock',
+          category: 'special',
+          cost: 'No Action (Start of Turn)',
+          duration: 'Start of Each Turn (While Grappling)',
+          summary: 'When you start your turn with one or more creatures Grappled, deal 1d10+5 Bludgeoning damage to each creature you have Grappled (no action required).',
+          isCustom: false
+        },
+        {
+          id: 'f_meatshield_pass',
+          name: 'Meat Shield (Passive Half Cover)',
+          category: 'special',
+          cost: 'Passive',
+          duration: 'While Grappling',
+          summary: 'While you have a creature Grappled, you gain Half Cover (+2 bonus to AC and DEX saving throws) against attacks made by creatures you aren’t Grappling.',
+          isCustom: false
+        },
+        {
+          id: 'f_inescapable',
+          name: 'Inescapable',
+          category: 'special',
+          cost: 'Special • 1 Moxie',
+          duration: 'Instant (Single Save/Check)',
+          summary: 'When a creature makes a saving throw or ability check against your Grapple or Shove DC (DC 17), expend 1 Moxie Point to give that roll Disadvantage.',
+          isCustom: false
+        },
+        {
+          id: 'f_dbno',
+          name: 'Down But Not Out',
+          category: 'special',
+          cost: 'No Action • 1 / LR',
+          duration: '1 Minute (10 Rounds)',
+          summary: 'When you use Bloodied But Unbowed while Bloodied, add 3 + current Exhaustion levels (CON mod + Exhaustion) to the damage of your Unarmed Strikes and Pugilist weapons for 1 minute.',
+          isCustom: false
+        },
+        {
+          id: 'f_shakeitoff',
+          name: 'Shake It Off',
+          category: 'special',
+          cost: 'No Action • 1 / LR',
+          duration: 'Start of Turn (Instant Removal)',
+          summary: 'At the start of each of your turns (no action required), remove 1 Exhaustion level on yourself OR end Blinded, Charmed, Deafened, Frightened, Paralyzed, Poisoned, Restrained, or Stunned. Can take 1 Exhaustion level (no action) to restore use.',
+          isCustom: false
+        },
+        {
+          id: 'f_swagger',
+          name: 'Swagger Streak',
+          category: 'special',
+          cost: 'Special • 1 Moxie • 1 / SR',
+          duration: 'Instant (Single Ability Check)',
+          summary: 'When you fail a STR, DEX, or CON check (Charisma excluded), spend 1 Moxie Point to roll 1d10 and add it. If the check still fails, you regain the expended Moxie Point.',
+          isCustom: false
+        },
+        {
+          id: 'f_lucky',
+          name: 'Lucky (Origin Feat)',
+          category: 'special',
+          cost: 'Special • 4 / LR',
+          duration: 'Instant (Single d20 Roll)',
+          summary: 'Spend 1 Luck Point to give yourself Advantage on a d20 roll for a D20 Test, or impose Disadvantage on an attack roll against you.',
+          isCustom: false
+        },
+        {
+          id: 'f_pillar_hop',
+          name: 'Pillar Breaker & Hop Up',
+          category: 'special',
+          cost: 'Passive',
+          duration: 'Passive (Always Active)',
+          summary: 'Pillar Breaker: Hits on objects with Unarmed Strikes are automatic Critical Hits. Hop Up (Athlete): When Prone, stand up using only 5 ft. of movement.',
+          isCustom: false
+        }
+      ],
+      gear: [
+        {
+          id: 'g_ring',
+          name: 'Ring of Protection',
+          tag: 'Rare • Equipped • Attuned (1/3)',
+          duration: 'Passive (While Worn)',
+          desc: 'Grants +1 bonus to Armor Class and all saving throws while worn.',
+          isCustom: false
+        },
+        {
+          id: 'g_armor',
+          name: 'Reinforced Studded Leather',
+          tag: 'Light Armor • Equipped • 13 lb.',
+          duration: 'Passive (While Worn)',
+          desc: 'Custom property: Reduce all physical damage taken by 3. Compatible with Iron Chin (15 base AC + 1 Ring = 16 AC).',
+          isCustom: false
+        },
+        {
+          id: 'g_handaxe',
+          name: 'Flame Tongue Handaxe',
+          tag: 'Rare • Equipped • No Attunement',
+          duration: 'Until BA / Dropped / Stowed',
+          desc: 'Pugilist weapon (1d10+5 Slashing or Force). Bonus Action command word ignites (+2d6 Fire, 40 ft. Bright + 40 ft. Dim Light) until Bonus Action, dropped, stowed, or sheathed.',
+          isCustom: false
+        },
+        {
+          id: 'g_helmet',
+          name: 'Dark Adaptation Helmet',
+          tag: 'Custom • Equipped',
+          duration: 'Passive (While Worn)',
+          desc: 'Grants Darkvision out to 15 feet.',
+          isCustom: false
+        },
+        {
+          id: 'g_harness',
+          name: 'Horizon Society Salvage Harness',
+          tag: 'Custom • Equipped • 1/LR',
+          duration: 'Passive (Carry) / Instant (1/LR)',
+          desc: 'Doubles carrying capacity. 1/Long Rest: when you would gain a level of Exhaustion from travel, forced marching, climbing, or environmental conditions, choose not to gain it.',
+          isCustom: false
+        },
+        {
+          id: 'g_cloak',
+          name: 'Layered Cold Cloak (Fine Stitchwork)',
+          tag: 'Custom • Equipped',
+          duration: 'Passive (While Worn)',
+          desc: 'Advantage on saving throws against extreme cold. Whenever you gain Exhaustion from environmental cold, roll a d6; on a 6, you don’t gain that level of Exhaustion.',
+          isCustom: false
+        },
+        {
+          id: 'g_boots',
+          name: 'Snow-Shell Boots',
+          tag: 'Custom • Equipped',
+          duration: 'Passive (While Worn)',
+          desc: 'Nonmagical snow and ice don’t count as difficult terrain. Advantage on ability checks and saving throws to avoid slipping, falling prone, or being moved against your will on ice.',
+          isCustom: false
+        },
+        {
+          id: 'g_chain',
+          name: 'Chain (Qty: 2)',
+          tag: 'Gear • 20 lb. each • Utilize / Weapon',
+          duration: 'Until Escaped or Burst',
+          desc: 'Utilize action: wrap unwilling creature within 5 ft. (Grappled, Incapacitated, or Restrained) on DC 13 STR (Athletics) check -> legs bound = Restrained. Escape: Action DC 18 DEX (Acrobatics); Burst: Action DC 20 STR (Athletics). Also 10 ft. Reach improvised Pugilist weapon (+9, 1d10+5, Sap).',
+          isCustom: false
+        },
+        {
+          id: 'g_manacles',
+          name: 'Manacles (Qty: 1)',
+          tag: 'Gear • 6 lb. • Utilize Action',
+          duration: 'Until Escaped, Burst, or Unlocked',
+          desc: 'Utilize action: bind unwilling Small/Medium creature within 5 ft. (Grappled, Incapacitated, or Restrained) on DC 13 DEX (Sleight of Hand) -> Disadvantage on attacks; Restrained if attached to fixed chain/hook. Escape: Action DC 20 DEX (Sleight of Hand); Burst: Action DC 25 STR (Athletics); Pick: Thieves’ Tools DC 15 DEX (Sleight of Hand).',
+          isCustom: false
+        },
+        {
+          id: 'g_rope',
+          name: 'Reinforced Rope Coil (Skeldwoven)',
+          tag: 'Custom • Exploration',
+          duration: 'Passive (While Used)',
+          desc: '10 HP and immune to environmental cold damage. Any creature using this rope has Advantage on STR (Athletics) checks made for climbing or preventing a fall.',
+          isCustom: false
+        },
+        {
+          id: 'g_pitons',
+          name: 'Ice-Anchor Pitons (Set of 10)',
+          tag: 'Custom • Action / Exploration',
+          duration: 'Until Removed from Ice',
+          desc: 'Securing a rope grants climbers Advantage on STR (Athletics) checks. As an Action, drive into ice to create an anchor point supporting up to 2,000 lb.',
+          isCustom: false
+        },
+        {
+          id: 'g_climber',
+          name: "Climber's Kit",
+          tag: 'Gear • 12 lb. • Utilize Action',
+          duration: 'Until Undone (Bonus Action)',
+          desc: 'Utilize action: anchor yourself so you can’t fall or move more than 25 ft. from the anchor point without undoing the anchor as a Bonus Action.',
+          isCustom: false
+        },
+        {
+          id: 'g_hook',
+          name: 'Grappling Hook',
+          tag: 'Gear • 4 lb. • Utilize Action',
+          duration: 'Until Detached',
+          desc: 'Utilize action: throw at a railing, ledge, or catch within 50 ft.; catches on a DC 13 DEX (Acrobatics) check (climbable if tied to a Rope).',
+          isCustom: false
+        },
+        {
+          id: 'g_misc',
+          name: 'Potion of Healing (Greater), Caltrops (40), Crowbar',
+          tag: 'Consumables & Utility',
+          duration: 'Instant / Area Hazard',
+          desc: 'Potion of Healing (Greater) (Qty: 1 — restores 4d4+4 HP, Bonus Action), Caltrops (Qty: 40), Crowbar (Qty: 1).',
+          isCustom: false
+        }
+      ],
+      notes: 'Campaign: Waterdeep\n• Remember: DM Exhaustion rule = −1 × Exhaustion Level on d20 rolls only (no speed penalty).\n• All Simple Melee & Improvised weapons are Pugilist weapons (1d10+5, +9 to hit) and deal normal damage OR Force damage.\n• Chain improvised weapon has 10 ft. Reach (DM ruling) + Sap mastery.\n• Unarmed Strike combo: Heavy Hitter + Stop & Drop = Damage + BOTH Grapple (DC 17) & Shove (DC 17) when not using a mastery property.'
+    };
+
+    /* =========================================================================
+       3. STATE INITIALIZATION & NORMALIZATION
+       ========================================================================= */
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function normalizeHpState(hpObj) {
+      const merged = { ...DEFAULT_STATE.hp, ...(hpObj || {}) };
+      if (merged.baseMaxHp === undefined || merged.baseMaxHp === null) {
+        merged.baseMaxHp = (typeof merged.max === 'number' && merged.max > 0) ? merged.max : 94;
+      }
+      merged.baseMaxHp = Math.max(1, parseInt(merged.baseMaxHp, 10) || 94);
+      merged.maxHpBonus = parseInt(merged.maxHpBonus, 10) || 0;
+      if (merged.maxHpOverride !== null && merged.maxHpOverride !== undefined && merged.maxHpOverride !== '') {
+        const ov = parseInt(merged.maxHpOverride, 10);
+        merged.maxHpOverride = (!isNaN(ov) && ov >= 1) ? ov : null;
+      } else {
+        merged.maxHpOverride = null;
+      }
+      delete merged.max;
+      return merged;
+    }
+
+    function getEffectiveMaxHp(hpObj = state.hp) {
+      if (hpObj.maxHpOverride !== null && hpObj.maxHpOverride !== undefined) {
+        return Math.max(1, parseInt(hpObj.maxHpOverride, 10) || 1);
+      }
+      const base = Math.max(1, parseInt(hpObj.baseMaxHp, 10) || 94);
+      const bonus = parseInt(hpObj.maxHpBonus, 10) || 0;
+      return Math.max(1, base + bonus);
+    }
+
+    function getBloodiedThreshold(hpObj = state.hp) {
+      return Math.floor(getEffectiveMaxHp(hpObj) / 2);
+    }
+
+    function loadState() {
+      try {
+        const raw = safeStorageGet(STORAGE_KEY);
+        if (!raw) return deepClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...deepClone(DEFAULT_STATE),
+          ...parsed,
+          hp: normalizeHpState(parsed.hp),
+          combat: {
+            ...DEFAULT_STATE.combat,
+            ...(parsed.combat || {}),
+            timers: {
+              ...DEFAULT_STATE.combat.timers,
+              ...((parsed.combat && parsed.combat.timers) || {})
+            }
+          },
+          resources: { ...DEFAULT_STATE.resources, ...(parsed.resources || {}) },
+          recharges: { ...DEFAULT_STATE.recharges, ...(parsed.recharges || {}) },
+          ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) }
+        };
+      } catch (err) {
+        return deepClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    if (state.ui.battleStatesOpen === null || state.ui.battleStatesOpen === undefined) {
+      state.ui.battleStatesOpen = window.innerWidth > 820;
+    }
+    let activeFeatureFilter = 'all';
+    let activeDesktopTab = 'combat';
+    let activeMobileView = 'combat';
+    let customModalContext = null;
+    let saveFlashTimeout = null;
+
+    function saveState() {
+      const ok = safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+      updateSaveIndicator(ok);
+    }
+
+    function updateSaveIndicator(persistedToLocal) {
+      const indicator = document.getElementById('save-indicator');
+      const text = document.getElementById('save-indicator-text');
+      if (!indicator || !text) return;
+
+      if (persistedToLocal && !isUsingMemoryFallback) {
+        text.textContent = 'Ledger Saved';
+        indicator.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-sans font-semibold rounded-full bg-jade-dark/80 text-emerald-200 border border-jade-light';
+      } else {
+        text.textContent = 'Session Active (Export JSON)';
+        indicator.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-sans font-semibold rounded-full bg-brass/20 text-brass-light border border-brass';
+      }
+
+      clearTimeout(saveFlashTimeout);
+      saveFlashTimeout = setTimeout(() => {
+        if (persistedToLocal && !isUsingMemoryFallback) {
+          text.textContent = 'Auto-Saved';
+        }
+      }, 1500);
+    }
+
+    /* =========================================================================
+       4. NON-BLOCKING TOAST NOTIFICATIONS (REPLACES alert())
+       ========================================================================= */
+    function showToast(title, body, tone = 'brass') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const palette = {
+        brass: 'bg-iron-900 border-brass text-vellum-light',
+        jade: 'bg-jade-dark border-emerald-400 text-emerald-100',
+        wax: 'bg-wax-dark border-rose-400 text-rose-100'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto rounded-xl border-2 px-3.5 py-2.5 shadow-2xl transition-all duration-300 ${palette[tone] || palette.brass}`;
+      toast.innerHTML = `
+        <div class="font-display text-xs font-extrabold tracking-wide">${title}</div>
+        <div class="text-xs opacity-95 mt-0.5 leading-snug">${body}</div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    /* =========================================================================
+       5. MAX HP MODIFICATION & ORIGINAL MEMORY CONTROLS
+       ========================================================================= */
+    function openMaxHpModal() {
+      document.getElementById('modal-max-hp-bonus').value = state.hp.maxHpBonus || 0;
+      document.getElementById('modal-max-hp-override').value = state.hp.maxHpOverride !== null ? state.hp.maxHpOverride : '';
+      document.getElementById('modal-base-max-hp').value = state.hp.baseMaxHp || 94;
+      previewMaxHpModal();
+      document.getElementById('max-hp-modal').classList.remove('hidden');
+    }
+
+    function closeMaxHpModal() {
+      document.getElementById('max-hp-modal').classList.add('hidden');
+    }
+
+    function stepModalMaxHpBonus(delta) {
+      const input = document.getElementById('modal-max-hp-bonus');
+      const current = parseInt(input.value, 10) || 0;
+      input.value = current + delta;
+      previewMaxHpModal();
+    }
+
+    function clearModalMaxHpOverride() {
+      document.getElementById('modal-max-hp-override').value = '';
+      previewMaxHpModal();
+    }
+
+    function previewMaxHpModal() {
+      const base = Math.max(1, parseInt(document.getElementById('modal-base-max-hp').value, 10) || 94);
+      const bonus = parseInt(document.getElementById('modal-max-hp-bonus').value, 10) || 0;
+      const ovRaw = document.getElementById('modal-max-hp-override').value.trim();
+      const override = ovRaw !== '' ? Math.max(1, parseInt(ovRaw, 10) || 1) : null;
+
+      const effective = override !== null ? override : Math.max(1, base + bonus);
+      document.getElementById('modal-effective-max-readout').textContent = effective;
+      document.getElementById('modal-original-max-readout').textContent = base;
+
+      const statusEl = document.getElementById('modal-max-status-readout');
+      if (override !== null) {
+        statusEl.textContent = `Override Active (Base ${base})`;
+        statusEl.className = 'text-[11px] font-bold text-wax mt-0.5';
+      } else if (bonus !== 0) {
+        statusEl.textContent = `${bonus > 0 ? '+' + bonus : bonus} Temporary Mod`;
+        statusEl.className = 'text-[11px] font-bold text-jade-dark mt-0.5';
+      } else {
+        statusEl.textContent = 'Unmodified Baseline';
+        statusEl.className = 'text-[11px] font-semibold text-ink-muted mt-0.5';
+      }
+
+      const resetBtn = document.getElementById('modal-reset-max-hp-btn');
+      if (resetBtn) {
+        resetBtn.textContent = `↺ Reset Modifiers (Back to ${base})`;
+      }
+    }
+
+    function saveMaxHpModal() {
+      const prevMax = getEffectiveMaxHp();
+      const base = Math.max(1, parseInt(document.getElementById('modal-base-max-hp').value, 10) || 94);
+      const bonus = parseInt(document.getElementById('modal-max-hp-bonus').value, 10) || 0;
+      const ovRaw = document.getElementById('modal-max-hp-override').value.trim();
+      const override = ovRaw !== '' ? Math.max(1, parseInt(ovRaw, 10) || 1) : null;
+
+      state.hp.baseMaxHp = base;
+      state.hp.maxHpBonus = bonus;
+      state.hp.maxHpOverride = override;
+
+      const newMax = getEffectiveMaxHp();
+      if (newMax > prevMax) {
+        state.hp.current = Math.min(newMax, state.hp.current + (newMax - prevMax));
+      } else if (state.hp.current > newMax) {
+        state.hp.current = newMax;
+      }
+
+      state.combat.bloodied = (state.hp.current <= getBloodiedThreshold() && state.hp.current > 0);
+      saveState();
+      renderAll();
+      closeMaxHpModal();
+      showToast('❤️ Max HP Updated', `Effective Max HP is now ${newMax} (Original Baseline: ${base}).`, 'brass');
+    }
+
+    function resetMaxHpModifiers(fromModal = false) {
+      state.hp.maxHpBonus = 0;
+      state.hp.maxHpOverride = null;
+      const restoredMax = getEffectiveMaxHp();
+      if (state.hp.current > restoredMax) {
+        state.hp.current = restoredMax;
+      }
+      state.combat.bloodied = (state.hp.current <= getBloodiedThreshold() && state.hp.current > 0);
+      saveState();
+      renderAll();
+      if (fromModal) closeMaxHpModal();
+      showToast('↺ Max HP Reset', `Max HP modifiers cleared — restored to Original Max HP (${restoredMax}).`, 'jade');
+    }
+
+    /* =========================================================================
+       6. HP, TEMP HP & HIT DICE ACTIONS
+       ========================================================================= */
+    function setHpDirectly(val) {
+      const effectiveMax = getEffectiveMaxHp();
+      const num = Math.max(0, Math.min(effectiveMax, parseInt(val, 10) || 0));
+      state.hp.current = num;
+      state.combat.bloodied = (num <= getBloodiedThreshold() && num > 0);
+      saveState();
+      renderAll();
+    }
+
+    function quickAdjustHp(delta) {
+      const effectiveMax = getEffectiveMaxHp();
+      if (delta < 0) {
+        let remaining = Math.abs(delta);
+        if (state.hp.temp > 0) {
+          const absorbed = Math.min(state.hp.temp, remaining);
+          state.hp.temp -= absorbed;
+          remaining -= absorbed;
+          if (state.hp.temp === 0) {
+            state.hp.tempDuration = 'None';
+            state.combat.timers.braceUpTempSec = 0;
+          }
+        }
+        state.hp.current = Math.max(0, state.hp.current - remaining);
+      } else {
+        state.hp.current = Math.min(effectiveMax, state.hp.current + delta);
+      }
+      state.combat.bloodied = (state.hp.current <= getBloodiedThreshold() && state.hp.current > 0);
+      saveState();
+      renderAll();
+    }
+
+    function setTempHpDirectly(val) {
+      const num = Math.max(0, parseInt(val, 10) || 0);
+      state.hp.temp = num;
+      if (num === 0) {
+        state.hp.tempDuration = 'None';
+        state.combat.timers.braceUpTempSec = 0;
+      } else if (state.hp.tempDuration === 'None') {
+        state.hp.tempDuration = 'Manual';
+      }
+      saveState();
+      renderAll();
+    }
+
+    function adjustTempHp(delta) {
+      setTempHpDirectly((state.hp.temp || 0) + delta);
+    }
+
+    function applyDamage(applyPhysicalDr) {
+      const input = document.getElementById('hp-delta-input');
+      const raw = parseInt(input.value, 10);
+      if (isNaN(raw) || raw <= 0) {
+        showToast('Enter Damage Amount', 'Type a positive number in the Amt field first.', 'brass');
+        return;
+      }
+      let dmg = raw;
+      if (applyPhysicalDr) {
+        dmg = Math.max(0, dmg - 3);
+      }
+      let remaining = dmg;
+      if (state.hp.temp > 0) {
+        const absorbed = Math.min(state.hp.temp, remaining);
+        state.hp.temp -= absorbed;
+        remaining -= absorbed;
+        if (state.hp.temp === 0) {
+          state.hp.tempDuration = 'None';
+          state.combat.timers.braceUpTempSec = 0;
+        }
+      }
+      state.hp.current = Math.max(0, state.hp.current - remaining);
+      state.combat.bloodied = (state.hp.current <= getBloodiedThreshold() && state.hp.current > 0);
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(
+        applyPhysicalDr ? `🛡️ Took ${dmg} Damage (−3 Armor DR)` : `🩸 Took ${dmg} Damage`,
+        `Current HP: ${state.hp.current}/${getEffectiveMaxHp()} • Temp HP: ${state.hp.temp}`,
+        'wax'
+      );
+    }
+
+    function applyHeal() {
+      const input = document.getElementById('hp-delta-input');
+      const raw = parseInt(input.value, 10);
+      if (isNaN(raw) || raw <= 0) {
+        showToast('Enter Healing Amount', 'Type a positive number in the Amt field first.', 'brass');
+        return;
+      }
+      const effectiveMax = getEffectiveMaxHp();
+      state.hp.current = Math.min(effectiveMax, state.hp.current + raw);
+      state.combat.bloodied = (state.hp.current <= getBloodiedThreshold() && state.hp.current > 0);
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(`💚 Healed ${raw} HP`, `Current HP: ${state.hp.current}/${effectiveMax}`, 'jade');
+    }
+
+    function adjustHitDice(delta) {
+      state.hp.hitDiceCurrent = Math.max(0, Math.min(state.hp.hitDiceMax, state.hp.hitDiceCurrent + delta));
+      saveState();
+      renderAll();
+    }
+
+    /* =========================================================================
+       7. COMBAT STATES, CLOCK, RESOURCES & QUICK ROLL HELPERS
+       ========================================================================= */
+    function toggleCombatState(key) {
+      state.combat[key] = !state.combat[key];
+      const active = state.combat[key];
+
+      if (key === 'largeForm') {
+        state.combat.timers.largeFormSec = active ? 600 : 0;
+        if (active) state.recharges.largeForm = true;
+      } else if (key === 'digDeep') {
+        state.combat.timers.digDeepSec = active ? 600 : 0;
+        if (active) state.recharges.digDeep = true;
+      } else if (key === 'dbnoActive') {
+        state.combat.timers.dbnoSec = active ? 60 : 0;
+        if (active) state.recharges.downButNotOut = true;
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function changeExhaustion(delta) {
+      state.combat.exhaustion = Math.max(0, Math.min(6, (state.combat.exhaustion || 0) + delta));
+      saveState();
+      renderAll();
+    }
+
+    function toggleRecharge(key) {
+      state.recharges[key] = !state.recharges[key];
+      saveState();
+      renderAll();
+    }
+
+    function setPoolValue(poolKey, newVal) {
+      state.resources[poolKey] = Math.max(0, newVal);
+      saveState();
+      renderAll();
+    }
+
+    function toggleDeathSave(type, index) {
+      const key = type === 'succ' ? 'deathSuccess' : 'deathFail';
+      state.hp[key] = (state.hp[key] === index) ? index - 1 : index;
+      saveState();
+      renderAll();
+    }
+
+    function formatDurationSec(sec) {
+      if (sec <= 0) return '0s';
+      const mins = Math.floor(sec / 60);
+      const remSec = sec % 60;
+      const rounds = Math.ceil(sec / 6);
+      if (mins > 0) {
+        return `${mins}m ${remSec}s (${rounds} rd)`;
+      }
+      return `${remSec}s (${rounds} rd)`;
+    }
+
+    function advanceClock(seconds) {
+      state.combat.clockSeconds = (state.combat.clockSeconds || 0) + seconds;
+      const expired = [];
+
+      if (state.combat.largeForm && state.combat.timers.largeFormSec > 0) {
+        state.combat.timers.largeFormSec = Math.max(0, state.combat.timers.largeFormSec - seconds);
+        if (state.combat.timers.largeFormSec === 0) {
+          state.combat.largeForm = false;
+          expired.push('Large Form (10 min)');
+        }
+      }
+
+      if (state.combat.digDeep && state.combat.timers.digDeepSec > 0) {
+        state.combat.timers.digDeepSec = Math.max(0, state.combat.timers.digDeepSec - seconds);
+        if (state.combat.timers.digDeepSec === 0) {
+          state.combat.digDeep = false;
+          expired.push('Dig Deep (10 min)');
+        }
+      }
+
+      if (state.combat.dbnoActive && state.combat.timers.dbnoSec > 0) {
+        state.combat.timers.dbnoSec = Math.max(0, state.combat.timers.dbnoSec - seconds);
+        if (state.combat.timers.dbnoSec === 0) {
+          state.combat.dbnoActive = false;
+          expired.push('Down But Not Out (1 min)');
+        }
+      }
+
+      if (state.hp.temp > 0 && state.combat.timers.braceUpTempSec > 0) {
+        state.combat.timers.braceUpTempSec = Math.max(0, state.combat.timers.braceUpTempSec - seconds);
+        if (state.combat.timers.braceUpTempSec === 0) {
+          state.hp.temp = 0;
+          state.hp.tempDuration = 'None';
+          expired.push('Brace Up Temp HP (10 min)');
+        }
+      }
+
+      saveState();
+      renderAll();
+
+      if (expired.length > 0) {
+        showToast('⏳ Effect Expired!', `${expired.join(', ')} ended as time elapsed.`, 'wax');
+      }
+    }
+
+    function resetClock() {
+      state.combat.clockSeconds = 0;
+      saveState();
+      renderAll();
+      showToast('⏳ Encounter Clock Reset', 'Round counter set back to Round 0 (0m 0s).', 'brass');
+    }
+
+    function triggerBloodiedButUnbowed() {
+      state.resources.moxieCurrent = state.resources.moxieMax;
+      state.recharges.bloodiedButUnbowed = true;
+      const isBloodied = state.combat.bloodied || state.hp.current <= getBloodiedThreshold();
+      if (isBloodied) {
+        state.hp.temp = Math.max(state.hp.temp, 40);
+        state.hp.tempDuration = 'Until Short Rest (Bloodied)';
+        state.combat.timers.braceUpTempSec = 0;
+        if (!state.recharges.downButNotOut) {
+          state.combat.dbnoActive = true;
+          state.combat.timers.dbnoSec = 60;
+          state.recharges.downButNotOut = true;
+        }
+        saveState();
+        renderAll();
+        showToast(
+          '⚡ Bloodied But Unbowed + Down But Not Out!',
+          `Regained all 6 Moxie, gained 40 Temp HP (Until Short Rest), and activated +${3 + state.combat.exhaustion} damage for 1 minute!`,
+          'jade'
+        );
+      } else {
+        saveState();
+        renderAll();
+        showToast(
+          '⚡ Bloodied But Unbowed (Not Bloodied)',
+          'Regained all 6 Moxie Points! (40 Temp HP & Down But Not Out require being Bloodied.)',
+          'brass'
+        );
+      }
+    }
+
+    function restoreViaExhaustion(rechargeKey, label) {
+      if (!state.recharges[rechargeKey]) {
+        showToast(`${label} Already Available`, `${label} is not currently expended.`, 'brass');
+        return;
+      }
+      if (state.combat.exhaustion >= 6) {
+        showToast('Cannot Gain Exhaustion', 'Exhaustion is already at level 6!', 'wax');
+        return;
+      }
+      state.combat.exhaustion += 1;
+      state.recharges[rechargeKey] = false;
+      saveState();
+      renderAll();
+      showToast(
+        `🔥 Restored ${label}`,
+        `Gained 1 Exhaustion level (now Level ${state.combat.exhaustion}) to restore ${label}.`,
+        'brass'
+      );
+    }
+
+    function rollBraceUp() {
+      if (state.resources.moxieCurrent <= 0) {
+        showToast('No Moxie Points Left', 'Brace Up requires 1 Moxie Point.', 'wax');
+        return;
+      }
+      state.resources.moxieCurrent -= 1;
+      const roll = Math.floor(Math.random() * 10) + 1;
+      const gained = roll + 13;
+      if (gained >= state.hp.temp) {
+        state.hp.temp = gained;
+        state.hp.tempDuration = '10 Minutes (Brace Up)';
+        state.combat.timers.braceUpTempSec = 600;
+      }
+      saveState();
+      renderAll();
+      showToast(
+        `🎲 Brace Up: ${gained} Temp HP (10 min)`,
+        `Rolled ${roll} on 1d10 + 13 = ${gained} Temp HP (1 Moxie spent; Temp HP active: ${state.hp.temp}).`,
+        'jade'
+      );
+    }
+
+    function rollSwaggerStreak() {
+      if (state.recharges.swaggerStreak) {
+        showToast('Swagger Streak Expended', 'Already used this Short/Long Rest.', 'wax');
+        return;
+      }
+      if (state.resources.moxieCurrent <= 0) {
+        showToast('No Moxie Points Left', 'Swagger Streak requires 1 Moxie Point (refunded if check still fails).', 'wax');
+        return;
+      }
+      const roll = Math.floor(Math.random() * 10) + 1;
+      state.recharges.swaggerStreak = true;
+      saveState();
+      renderAll();
+      showToast(
+        `🎲 Swagger Streak: +${roll} (1d10)`,
+        `Add +${roll} to your failed STR, DEX, or CON check. Spend 1 Moxie if it succeeds (refunded if it still fails).`,
+        'brass'
+      );
+    }
+
+    /* =========================================================================
+       8. TABS, MOBILE VIEWPORT CONTROLS & NOTES
+       ========================================================================= */
+    function setMainTab(tab) {
+      activeDesktopTab = tab;
+      activeMobileView = tab;
+      syncLayoutViews();
+    }
+
+    function setMobileView(view) {
+      activeMobileView = view;
+      if (view !== 'stats') {
+        activeDesktopTab = view;
+      }
+      syncLayoutViews();
+    }
+
+    function syncLayoutViews() {
+      const isDesktop = window.innerWidth >= 1024;
+      const statsPanel = document.getElementById('mobile-panel-stats');
+      const panels = ['combat', 'gear', 'build', 'notes'];
+
+      if (isDesktop) {
+        if (statsPanel) statsPanel.classList.remove('hidden');
+        panels.forEach(p => {
+          const el = document.getElementById(`panel-${p}`);
+          if (el) el.classList.toggle('hidden', p !== activeDesktopTab);
+        });
+      } else {
+        if (statsPanel) statsPanel.classList.toggle('hidden', activeMobileView !== 'stats');
+        panels.forEach(p => {
+          const el = document.getElementById(`panel-${p}`);
+          if (el) el.classList.toggle('hidden', p !== activeMobileView);
+        });
+      }
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-main-tab') === activeDesktopTab;
+        btn.className = `main-tab-btn py-2 px-3 rounded-xl font-display text-xs font-extrabold tracking-wide transition flex items-center justify-center gap-1.5 ${
+          isActive
+            ? 'bg-brass text-iron-950 shadow'
+            : 'text-vellum-dark hover:text-vellum-light hover:bg-iron-850'
+        }`;
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-mobile-nav') === activeMobileView;
+        btn.className = `mobile-nav-btn min-h-[42px] px-3.5 rounded-xl font-display text-xs font-extrabold tracking-wide shrink-0 transition flex items-center gap-1.5 ${
+          isActive
+            ? 'bg-brass text-iron-950 shadow'
+            : 'text-vellum-dark hover:text-vellum-light hover:bg-iron-850'
+        }`;
+      });
+    }
+
+    function setFeatureFilter(filter) {
+      activeFeatureFilter = filter;
+      document.querySelectorAll('.feature-filter-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === filter;
+        btn.className = `feature-filter-btn px-2.5 py-1 rounded-lg text-xs font-display font-bold transition ${
+          isActive
+            ? 'bg-wax text-vellum-light border border-brass shadow-sm'
+            : 'bg-vellum-deep text-ink hover:bg-brass/20 border border-brass-dark/40'
+        }`;
+      });
+      renderFeatures();
+    }
+
+    function updateNotes(val) {
+      state.notes = val;
+      saveState();
+    }
+
+    function setMobileHudHidden(hidden) {
+      state.ui.mobileHudHidden = !!hidden;
+      if (hidden) {
+        state.ui.mobileDrawerOpen = false;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleMobileHudDrawer() {
+      state.ui.mobileDrawerOpen = !state.ui.mobileDrawerOpen;
+      saveState();
+      renderAll();
+    }
+
+    function toggleBattleStatesPanel() {
+      state.ui.battleStatesOpen = !state.ui.battleStatesOpen;
+      saveState();
+      renderAll();
+    }
+
+    function applyMiniHudDamage(applyDr) {
+      const miniInput = document.getElementById('mini-hp-delta-input');
+      const mainInput = document.getElementById('hp-delta-input');
+      mainInput.value = miniInput.value;
+      applyDamage(applyDr);
+      miniInput.value = '';
+    }
+
+    function applyMiniHudHeal() {
+      const miniInput = document.getElementById('mini-hp-delta-input');
+      const mainInput = document.getElementById('hp-delta-input');
+      mainInput.value = miniInput.value;
+      applyHeal();
+      miniInput.value = '';
+    }
+
+    /* =========================================================================
+       9. RENDERING ENGINE
+       ========================================================================= */
+    function renderAll() {
+      const effectiveMaxHp = getEffectiveMaxHp();
+      const baseMaxHp = state.hp.baseMaxHp || 94;
+      const bloodiedThreshold = getBloodiedThreshold();
+
+      // Header HP, Max HP & Remembered Original Badge
+      const hpInput = document.getElementById('hp-current-input');
+      if (document.activeElement !== hpInput) {
+        hpInput.max = effectiveMaxHp;
+        hpInput.value = state.hp.current;
+      }
+      document.getElementById('hp-max-display').textContent = effectiveMaxHp;
+
+      const memBadge = document.getElementById('max-hp-memory-badge');
+      const memText = document.getElementById('max-hp-memory-text');
+      if (memBadge && memText) {
+        if (state.hp.maxHpOverride !== null) {
+          memBadge.classList.remove('hidden');
+          memText.textContent = `Original Max: ${baseMaxHp} (Override → ${effectiveMaxHp})`;
+        } else if ((state.hp.maxHpBonus || 0) !== 0) {
+          memBadge.classList.remove('hidden');
+          const sign = state.hp.maxHpBonus > 0 ? `+${state.hp.maxHpBonus}` : `${state.hp.maxHpBonus}`;
+          memText.textContent = `Original Max: ${baseMaxHp} (${sign} Mod)`;
+        } else {
+          memBadge.classList.add('hidden');
+        }
+      }
+
+      const tempInput = document.getElementById('hp-temp-input');
+      if (document.activeElement !== tempInput) {
+        tempInput.value = state.hp.temp || 0;
+      }
+      document.getElementById('temp-hp-duration-label').textContent = state.hp.temp > 0 ? state.hp.tempDuration : 'None';
+      document.getElementById('stat-hd').textContent = `${state.hp.hitDiceCurrent}/${state.hp.hitDiceMax}d10`;
+
+      // Bloodied Pill & Threshold Badge
+      const isBloodied = state.combat.bloodied || (state.hp.current <= bloodiedThreshold && state.hp.current > 0);
+      document.getElementById('header-bloodied-pill').classList.toggle('hidden', !isBloodied);
+      const bThreshBadge = document.getElementById('bloodied-threshold-badge');
+      if (bThreshBadge) bThreshBadge.textContent = `≤${bloodiedThreshold} HP`;
+
+      // Size & Carry Capacity
+      const sizeText = state.combat.largeForm ? 'Goliath • LARGE' : 'Goliath • Medium';
+      const sizeBadge = document.getElementById('header-size-badge');
+      sizeBadge.textContent = sizeText;
+      sizeBadge.className = state.combat.largeForm
+        ? 'px-2 py-0.5 text-[11px] font-display font-extrabold uppercase tracking-wider rounded-md bg-brass text-iron-950 border border-amber-200'
+        : 'px-2 py-0.5 text-[11px] font-display font-bold uppercase tracking-wider rounded-md bg-iron-850 text-brass-light border border-brass-dark';
+
+      // Dynamic AC
+      const ac = 16 + (state.combat.grappling ? 2 : 0);
+      document.getElementById('stat-ac').textContent = ac;
+      document.getElementById('stat-ac-sub').textContent = state.combat.grappling
+        ? '16 + 2 Half Cover'
+        : '15 Iron + 1 Ring';
+      document.getElementById('ac-card').className = state.combat.grappling
+        ? 'bg-brass/20 border-2 border-brass rounded-xl p-1.5 flex flex-col items-center justify-center text-center transition'
+        : 'bg-iron-850 border border-brass-dark/80 rounded-xl p-1.5 flex flex-col items-center justify-center text-center transition';
+
+      // Dynamic Speed
+      const speed = 35 + (state.combat.largeForm ? 10 : 0);
+      document.getElementById('stat-speed').textContent = `${speed} ft.`;
+      document.getElementById('stat-speed-sub').textContent = `${speed} ft. Climb`;
+      document.getElementById('speed-card').className = state.combat.largeForm
+        ? 'bg-brass/20 border-2 border-brass rounded-xl p-1.5 flex flex-col items-center justify-center text-center transition'
+        : 'bg-iron-850 border border-brass-dark/80 rounded-xl p-1.5 flex flex-col items-center justify-center text-center transition';
+
+      // Exhaustion & DM d20 Penalty (-1 x Level, suppressed if Dig Deep & Exh < 6)
+      const exh = state.combat.exhaustion || 0;
+      const suppressed = state.combat.digDeep && exh > 0 && exh < 6;
+      const effectiveD20Penalty = suppressed ? 0 : exh;
+
+      document.getElementById('exhaustion-value').textContent = exh;
+      document.getElementById('exhaustion-rule-summary').textContent = exh === 0
+        ? '0 (No penalty)'
+        : suppressed
+          ? `Level ${exh} (Suppressed by Dig Deep!)`
+          : `Level ${exh} (−${exh} to all d20 rolls)`;
+
+      const d20Badge = document.getElementById('d20-penalty-badge');
+      d20Badge.textContent = effectiveD20Penalty > 0 ? `d20 Mod: −${effectiveD20Penalty}` : 'd20 Mod: +0';
+      d20Badge.className = effectiveD20Penalty > 0
+        ? 'px-2.5 py-0.5 rounded-md num-tab text-xs font-extrabold bg-wax text-vellum-light border border-rose-400'
+        : 'px-2.5 py-0.5 rounded-md num-tab text-xs font-bold bg-iron-850 text-vellum-light border border-brass-dark';
+
+      // Encounter Clock & Active Timed Effects
+      const clockSec = state.combat.clockSeconds || 0;
+      const rounds = Math.floor(clockSec / 6);
+      const mins = Math.floor(clockSec / 60);
+      const remSec = clockSec % 60;
+      document.getElementById('clock-readout').textContent = `Round ${rounds} • ${mins}m ${remSec}s`;
+      renderActiveTimers();
+
+      // DBNO Toggle Sub-label
+      const dbnoBonus = 3 + exh;
+      document.getElementById('dbno-toggle-sub').textContent = `+${dbnoBonus} Dmg (3 + Exh) for 10 rounds`;
+
+      // Combat Toggles, Mobile Mini-HUD, Battle States Accordion & Grapple Callout
+      renderCombatToggles();
+      renderMobileMiniHud(ac, effectiveMaxHp, bloodiedThreshold);
+      renderBattleStatesAccordion();
+
+      const grappleCallout = document.getElementById('grappling-pinned-callout');
+      if (state.combat.grappling) {
+        grappleCallout.classList.remove('hidden');
+        document.getElementById('compression-lock-dmg').textContent = state.combat.dbnoActive
+          ? `1d10+${5 + dbnoBonus}`
+          : '1d10+5';
+      } else {
+        grappleCallout.classList.add('hidden');
+      }
+
+      document.getElementById('active-resist-banner').classList.toggle('hidden', !state.combat.digDeep);
+
+      // Resource Pips
+      document.getElementById('moxie-count-label').textContent = `${state.resources.moxieCurrent}/${state.resources.moxieMax}`;
+      document.getElementById('luck-count-label').textContent = `${state.resources.luckCurrent}/${state.resources.luckMax}`;
+      document.getElementById('hills-count-label').textContent = `${state.resources.hillsTumbleCurrent}/${state.resources.hillsTumbleMax}`;
+
+      renderPips('moxie-pips', 'moxieCurrent', state.resources.moxieCurrent, state.resources.moxieMax, 'wax');
+      renderPips('luck-pips', 'luckCurrent', state.resources.luckCurrent, state.resources.luckMax, 'jade');
+      renderPips('hills-pips', 'hillsTumbleCurrent', state.resources.hillsTumbleCurrent, state.resources.hillsTumbleMax, 'brass');
+      renderDeathPips();
+
+      // Recharge Checkboxes
+      Object.keys(state.recharges).forEach(k => {
+        const el = document.getElementById(`chk-${k}`);
+        if (el) el.checked = !!state.recharges[k];
+      });
+
+      // Left & Right Lists
+      renderAbilities();
+      renderSkills();
+      renderWeapons();
+      renderFeatures();
+      renderGear();
+
+      const notesEl = document.getElementById('session-notes');
+      if (document.activeElement !== notesEl) {
+        notesEl.value = state.notes || '';
+      }
+    }
+
+    function renderMobileMiniHud(ac, effectiveMaxHp, bloodiedThreshold) {
+      const hudBar = document.getElementById('mobile-mini-hud');
+      const drawer = document.getElementById('mobile-hud-drawer');
+      const showPill = document.getElementById('mobile-hud-show-pill');
+      const expandBtn = document.getElementById('mini-hud-expand-btn');
+
+      if (!hudBar || !drawer || !showPill) return;
+
+      const isHidden = !!state.ui.mobileHudHidden;
+      const isDrawerOpen = !!state.ui.mobileDrawerOpen && !isHidden;
+
+      hudBar.classList.toggle('hidden', isHidden);
+      drawer.classList.toggle('hidden', !isDrawerOpen);
+      showPill.classList.toggle('hidden', !isHidden);
+
+      if (expandBtn) {
+        expandBtn.textContent = isDrawerOpen ? '▴ Close' : '▾ Expand';
+      }
+
+      const hpEl = document.getElementById('mini-hud-hp');
+      const tempEl = document.getElementById('mini-hud-temp');
+      const acEl = document.getElementById('mini-hud-ac');
+      const moxEl = document.getElementById('mini-hud-moxie');
+
+      if (hpEl) {
+        hpEl.textContent = `${state.hp.current}/${effectiveMaxHp}`;
+        hpEl.className = (state.combat.bloodied || state.hp.current <= bloodiedThreshold)
+          ? 'text-rose-400 font-extrabold'
+          : 'text-vellum-light font-extrabold';
+      }
+      if (tempEl) {
+        tempEl.textContent = state.hp.temp > 0 ? `+${state.hp.temp}` : '';
+      }
+      if (acEl) acEl.textContent = ac;
+      if (moxEl) moxEl.textContent = `${state.resources.moxieCurrent}/${state.resources.moxieMax}`;
+
+      const miniKeys = ['grappling', 'largeForm', 'digDeep', 'bloodied', 'dbnoActive', 'flameAblaze'];
+      miniKeys.forEach(k => {
+        const btn = document.getElementById(`mini-toggle-${k}`);
+        if (!btn) return;
+        const active = !!state.combat[k];
+        btn.className = `py-1.5 px-2 rounded-lg border font-display font-bold truncate transition ${
+          active
+            ? 'bg-brass text-iron-950 border-amber-200'
+            : 'bg-iron-850 text-vellum-dark border-iron-700'
+        }`;
+      });
+    }
+
+    function renderBattleStatesAccordion() {
+      const body = document.getElementById('battle-states-body');
+      const chevron = document.getElementById('battle-states-chevron');
+      const summary = document.getElementById('battle-states-compact-summary');
+      if (!body || !chevron) return;
+
+      const isOpen = !!state.ui.battleStatesOpen;
+      body.classList.toggle('hidden', !isOpen);
+      chevron.textContent = isOpen ? '▾' : '▸';
+
+      if (summary) {
+        const rounds = Math.floor((state.combat.clockSeconds || 0) / 6);
+        const activeList = [];
+        if (state.combat.grappling) activeList.push('Grapple');
+        if (state.combat.largeForm) activeList.push('Large');
+        if (state.combat.digDeep) activeList.push('Dig Deep');
+        if (state.combat.dbnoActive) activeList.push('DBNO');
+        if (state.combat.flameAblaze) activeList.push('Ablaze');
+        summary.textContent = activeList.length
+          ? `Rd ${rounds} • ${activeList.join(', ')}`
+          : `Rd ${rounds}`;
+      }
+    }
+
+    function renderActiveTimers() {
+      const bar = document.getElementById('active-timers-bar');
+      if (!bar) return;
+      const pills = [];
+
+      if (state.combat.largeForm) {
+        pills.push(`<span class="px-2 py-0.5 rounded-md bg-brass text-iron-950 text-[11px] num-tab font-extrabold">🏔️ Large Form: ${formatDurationSec(state.combat.timers.largeFormSec)}</span>`);
+      }
+      if (state.combat.digDeep) {
+        pills.push(`<span class="px-2 py-0.5 rounded-md bg-jade text-vellum-light text-[11px] num-tab font-extrabold">🪨 Dig Deep: ${formatDurationSec(state.combat.timers.digDeepSec)}</span>`);
+      }
+      if (state.combat.dbnoActive) {
+        pills.push(`<span class="px-2 py-0.5 rounded-md bg-wax text-vellum-light text-[11px] num-tab font-extrabold">🔥 Down But Not Out: ${formatDurationSec(state.combat.timers.dbnoSec)}</span>`);
+      }
+      if (state.hp.temp > 0 && state.combat.timers.braceUpTempSec > 0) {
+        pills.push(`<span class="px-2 py-0.5 rounded-md bg-jade-dark border border-jade-light text-emerald-200 text-[11px] num-tab font-bold">🛡️ Brace Up Temp HP: ${formatDurationSec(state.combat.timers.braceUpTempSec)}</span>`);
+      }
+      if (state.combat.flameAblaze) {
+        pills.push(`<span class="px-2 py-0.5 rounded-md bg-amber-600 text-iron-950 text-[11px] font-extrabold">🪓 Axe Ablaze: Until BA / Stowed</span>`);
+      }
+      if (state.combat.grappling) {
+        pills.push(`<span class="px-2 py-0.5 rounded-md bg-iron-900 border border-brass text-brass-light text-[11px] font-bold">🤼 Grappling: Active</span>`);
+      }
+
+      bar.innerHTML = pills.length
+        ? pills.join('')
+        : `<span class="text-xs text-vellum-dark/70 italic">No timed buffs active. Toggle Large Form (10m), Dig Deep (10m), or Down But Not Out (1m) to track remaining rounds.</span>`;
+    }
+
+    function renderCombatToggles() {
+      const styles = {
+        grappling: 'bg-brass text-iron-950 border-amber-200 shadow-lg',
+        largeForm: 'bg-brass text-iron-950 border-amber-200 shadow-lg',
+        digDeep: 'bg-jade text-vellum-light border-emerald-300 shadow-lg',
+        bloodied: 'bg-wax text-vellum-light border-rose-300 shadow-lg',
+        dbnoActive: 'bg-wax text-vellum-light border-amber-300 shadow-lg',
+        flameAblaze: 'bg-amber-600 text-iron-950 border-amber-200 shadow-lg'
+      };
+      const inactiveStyle = 'bg-iron-850 hover:bg-iron-800 text-vellum-dark border-iron-700';
+
+      Object.keys(styles).forEach(key => {
+        const btn = document.getElementById(`toggle-${key}`);
+        if (!btn) return;
+        const active = !!state.combat[key];
+        btn.className = `p-2.5 rounded-xl border text-left transition flex flex-col justify-between min-h-[66px] ${active ? styles[key] : inactiveStyle}`;
+      });
+
+      const dotG = document.getElementById('state-dot-grappling');
+      if (dotG) {
+        dotG.className = `w-2.5 h-2.5 rounded-full shrink-0 ${state.combat.grappling ? 'bg-iron-950' : 'bg-iron-700'}`;
+      }
+
+      const inspBtn = document.getElementById('toggle-heroicInspiration');
+      const inspText = document.getElementById('heroic-status-text');
+      if (inspBtn && inspText) {
+        inspBtn.className = state.combat.heroicInspiration
+          ? 'px-3 py-1.5 rounded-xl border text-xs font-display font-extrabold transition flex items-center gap-2 bg-brass text-iron-950 border-amber-200 shadow'
+          : 'px-3 py-1.5 rounded-xl border text-xs font-display font-bold transition flex items-center gap-2 bg-iron-850 text-vellum-dark border-iron-700 hover:bg-iron-800';
+        inspText.textContent = state.combat.heroicInspiration ? 'Active' : 'Off';
+      }
+    }
+
+    function renderPips(containerId, poolKey, current, max, tone) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const filledStyles = {
+        wax: 'wax-seal-btn scale-100',
+        jade: 'bg-jade border-2 border-brass text-vellum-light shadow',
+        brass: 'bg-brass border-2 border-ink text-iron-950 shadow'
+      };
+
+      let html = '';
+      for (let i = 1; i <= max; i++) {
+        const isFilled = i <= current;
+        const targetVal = (i === current) ? i - 1 : i;
+        html += `
+          <button type="button" onclick="setPoolValue('${poolKey}', ${targetVal})"
+            title="${isFilled ? 'Spend point' : 'Restore point'}"
+            class="w-7 h-7 rounded-full font-display text-xs font-extrabold transition active:scale-90 flex items-center justify-center ${
+              isFilled
+                ? filledStyles[tone]
+                : 'bg-vellum-light border border-brass-dark/60 text-ink-soft hover:border-wax'
+            }">
+            ${i}
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderDeathPips() {
+      const succEl = document.getElementById('death-succ-pips');
+      const failEl = document.getElementById('death-fail-pips');
+      if (!succEl || !failEl) return;
+
+      succEl.innerHTML = [1, 2, 3].map(i => `
+        <button type="button" onclick="toggleDeathSave('succ', ${i})"
+          class="w-5 h-5 rounded-full border transition ${i <= state.hp.deathSuccess ? 'bg-jade border-ink' : 'bg-vellum-light border-brass-dark'}"></button>
+      `).join('');
+
+      failEl.innerHTML = [1, 2, 3].map(i => `
+        <button type="button" onclick="toggleDeathSave('fail', ${i})"
+          class="w-5 h-5 rounded-full border transition ${i <= state.hp.deathFail ? 'bg-wax border-ink' : 'bg-vellum-light border-brass-dark'}"></button>
+      `).join('');
+    }
+
+    function renderAbilities() {
+      const grid = document.getElementById('abilities-grid');
+      if (!grid) return;
+
+      grid.innerHTML = state.abilities.map(ab => {
+        const modStr = ab.mod >= 0 ? `+${ab.mod}` : `${ab.mod}`;
+        const saveStr = ab.saveBonus >= 0 ? `+${ab.saveBonus}` : `${ab.saveBonus}`;
+        return `
+          <div class="parchment-subcard rounded-xl p-2.5 flex flex-col justify-between" title="${ab.breakdown}">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xs font-extrabold tracking-wider text-ink-muted">${ab.key}</span>
+              <span class="num-tab text-xs font-bold px-1.5 py-0.5 rounded bg-vellum-light border border-brass-dark/40 text-ink">${ab.score}</span>
+            </div>
+            <div class="my-1 text-center">
+              <span class="num-tab text-2xl font-extrabold text-ink">${modStr}</span>
+            </div>
+            <div class="pt-1.5 border-t border-brass-dark/30 flex items-center justify-between text-xs">
+              <span class="text-ink-muted font-semibold">${ab.saveProf ? '● Save' : '○ Save'}</span>
+              <span class="num-tab font-extrabold ${ab.saveProf ? 'text-wax' : 'text-ink'}">${saveStr}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSkills() {
+      const list = document.getElementById('skills-list');
+      if (!list) return;
+
+      list.innerHTML = state.skills.map(sk => {
+        const bonusStr = sk.bonus >= 0 ? `+${sk.bonus}` : `${sk.bonus}`;
+        const icon = sk.prof === 'exp' ? '⭐' : (sk.prof === 'prof' ? '●' : '○');
+        const iconColor = sk.prof === 'exp' ? 'text-amber-700' : (sk.prof === 'prof' ? 'text-wax' : 'text-ink-soft/60');
+        return `
+          <div class="py-1.5 flex items-center justify-between gap-2 text-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="${iconColor} text-xs w-4 text-center shrink-0">${icon}</span>
+              <div class="truncate">
+                <span class="font-semibold text-ink">${sk.name}</span>
+                <span class="text-xs text-ink-muted ml-1">(${sk.ability})</span>
+                ${sk.note ? `<div class="text-xs text-jade-dark font-semibold leading-tight truncate">${sk.note}</div>` : ''}
+              </div>
+            </div>
+            <span class="num-tab font-extrabold text-sm px-2 py-0.5 rounded bg-vellum-light border border-brass-dark/40 text-ink shrink-0">
+              ${bonusStr}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWeapons() {
+      const list = document.getElementById('weapons-list');
+      if (!list) return;
+
+      const exh = state.combat.exhaustion || 0;
+      const suppressed = state.combat.digDeep && exh > 0 && exh < 6;
+      const penalty = suppressed ? 0 : exh;
+      const dbnoBonus = state.combat.dbnoActive ? (3 + exh) : 0;
+
+      list.innerHTML = state.weapons.map(w => {
+        const effectiveHit = w.toHit - penalty;
+        const hitStr = effectiveHit >= 0 ? `+${effectiveHit}` : `${effectiveHit}`;
+        let dmgDisplay = w.damageDice;
+        if (dbnoBonus > 0 && dmgDisplay.includes('+5')) {
+          dmgDisplay = dmgDisplay.replace('+5', `+${5 + dbnoBonus}`);
+        } else if (dbnoBonus > 0) {
+          dmgDisplay = `${dmgDisplay}+${dbnoBonus}`;
+        }
+
+        const isHandaxe = w.id === 'w_handaxe';
+        const fireTag = (isHandaxe && state.combat.flameAblaze)
+          ? `<span class="px-2 py-0.5 rounded-md bg-wax text-vellum-light num-tab text-xs font-extrabold">+2d6 Fire (40/40 ft. Light)</span>`
+          : '';
+
+        return `
+          <div class="parchment-subcard rounded-xl p-3 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-display font-extrabold text-sm text-ink">${w.name}</span>
+                <span class="text-xs font-semibold text-ink-muted">${w.reach}</span>
+                <span class="px-2 py-0.5 rounded-md bg-brass/20 border border-brass-dark/50 text-[11px] font-bold text-ink">⏳ ${w.duration || 'Instant'}</span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg bg-iron-900 border border-brass-dark num-tab text-xs font-extrabold text-brass-light">
+                  Hit ${hitStr}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-wax text-vellum-light border border-brass num-tab text-xs font-extrabold">
+                  ${dmgDisplay} ${w.damageType}
+                </span>
+                ${fireTag}
+                ${w.isCustom ? `<button onclick="deleteCustomEntry('weapons', '${w.id}')" class="text-xs text-wax hover:underline font-bold ml-1">Delete</button>` : ''}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${(w.tags || []).map(t => `<span class="px-1.5 py-0.5 rounded bg-vellum-light text-ink-muted text-[11px] font-semibold border border-brass-dark/35">${t}</span>`).join('')}
+            </div>
+            <p class="text-sm text-ink leading-snug">${w.notes}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFeatures() {
+      const list = document.getElementById('features-list');
+      if (!list) return;
+      const query = (document.getElementById('feature-search')?.value || '').trim().toLowerCase();
+
+      const catBadgeColors = {
+        action: 'bg-wax text-vellum-light',
+        bonus: 'bg-brass text-iron-950 font-extrabold',
+        reaction: 'bg-iron-900 text-brass-light border border-brass-dark',
+        special: 'bg-jade-dark text-emerald-100'
+      };
+
+      const filtered = state.features.filter(f => {
+        const matchCat = activeFeatureFilter === 'all' || f.category === activeFeatureFilter;
+        const matchText = !query ||
+          f.name.toLowerCase().includes(query) ||
+          f.summary.toLowerCase().includes(query) ||
+          (f.duration && f.duration.toLowerCase().includes(query));
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="text-sm text-ink-muted text-center py-4 italic">No features match the current filter.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(f => `
+        <div class="parchment-subcard rounded-xl p-3 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-display font-extrabold text-sm text-ink">${f.name}</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-vellum-light border border-brass-dark/50 text-[11px] font-bold text-ink">
+                ⏳ ${f.duration || 'Instant'}
+              </span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-display font-bold ${catBadgeColors[f.category] || catBadgeColors.special}">
+                ${f.cost}
+              </span>
+              ${f.isCustom ? `<button onclick="deleteCustomEntry('features', '${f.id}')" class="text-xs text-wax hover:underline font-bold">Delete</button>` : ''}
+            </div>
+          </div>
+          <p class="text-sm text-ink leading-snug">${f.summary}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderGear() {
+      const list = document.getElementById('gear-list');
+      if (!list) return;
+      const query = (document.getElementById('gear-search')?.value || '').trim().toLowerCase();
+
+      const filtered = state.gear.filter(g =>
+        !query ||
+        g.name.toLowerCase().includes(query) ||
+        g.tag.toLowerCase().includes(query) ||
+        g.desc.toLowerCase().includes(query) ||
+        (g.duration && g.duration.toLowerCase().includes(query))
+      );
+
+      list.innerHTML = filtered.map(g => `
+        <div class="parchment-subcard rounded-xl p-3 flex flex-col justify-between space-y-1.5">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-display font-extrabold text-sm text-ink">${g.name}</span>
+              ${g.isCustom ? `<button onclick="deleteCustomEntry('gear', '${g.id}')" class="text-xs text-wax hover:underline font-bold shrink-0">Delete</button>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span class="text-xs font-bold text-jade-dark">${g.tag}</span>
+              <span class="px-1.5 py-0.2 rounded bg-vellum-light border border-brass-dark/50 text-[11px] font-semibold text-ink">⏳ ${g.duration || 'Passive'}</span>
+            </div>
+          </div>
+          <p class="text-sm text-ink leading-snug">${g.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       10. REST MODALS
+       ========================================================================= */
+    function openRestModal(type) {
+      const modal = document.getElementById('rest-modal');
+      const title = document.getElementById('rest-modal-title');
+      const desc = document.getElementById('rest-modal-desc');
+      const btn = document.getElementById('rest-modal-confirm-btn');
+
+      if (type === 'short') {
+        title.textContent = '🔥 Take a Short Rest';
+        desc.innerHTML = `
+          Restores all <strong>6 Moxie Points</strong>, recharges <strong>Bloodied But Unbowed</strong> and <strong>Swagger Streak</strong>, clears Temp HP gained from <em>Bloodied But Unbowed</em>, and resets Death Saves.
+        `;
+        btn.onclick = () => { executeShortRest(); closeRestModal(); };
+      } else {
+        title.textContent = '🌙 Take a Long Rest';
+        desc.innerHTML = `
+          Restores HP to Effective Max (<strong>${getEffectiveMaxHp()}</strong>), recovers spent Hit Dice (up to 5d10), restores all <strong>6 Moxie</strong>, <strong>4 Luck Points</strong>, <strong>4 Hill's Tumble</strong>, all <strong>1/SR &amp; 1/LR</strong> features, clears active combat states/timers, and reduces <strong>Exhaustion by 1</strong>.
+        `;
+        btn.onclick = () => { executeLongRest(); closeRestModal(); };
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeRestModal() {
+      document.getElementById('rest-modal').classList.add('hidden');
+    }
+
+    function executeShortRest() {
+      state.resources.moxieCurrent = state.resources.moxieMax;
+      state.recharges.bloodiedButUnbowed = false;
+      state.recharges.swaggerStreak = false;
+      if (state.hp.tempDuration.includes('Short Rest')) {
+        state.hp.temp = 0;
+        state.hp.tempDuration = 'None';
+      }
+      state.hp.deathSuccess = 0;
+      state.hp.deathFail = 0;
+      saveState();
+      renderAll();
+      showToast('🔥 Short Rest Complete', 'Moxie Points (6/6), Bloodied But Unbowed, and Swagger Streak restored.', 'jade');
+    }
+
+    function executeLongRest() {
+      const effectiveMax = getEffectiveMaxHp();
+      state.hp.current = effectiveMax;
+      state.hp.temp = 0;
+      state.hp.tempDuration = 'None';
+      state.hp.hitDiceCurrent = Math.min(state.hp.hitDiceMax, state.hp.hitDiceCurrent + Math.max(1, Math.floor(state.hp.hitDiceMax / 2)));
+      state.hp.deathSuccess = 0;
+      state.hp.deathFail = 0;
+
+      state.resources.moxieCurrent = state.resources.moxieMax;
+      state.resources.luckCurrent = state.resources.luckMax;
+      state.resources.hillsTumbleCurrent = state.resources.hillsTumbleMax;
+
+      Object.keys(state.recharges).forEach(k => { state.recharges[k] = false; });
+      state.combat.exhaustion = Math.max(0, (state.combat.exhaustion || 0) - 1);
+      state.combat.bloodied = false;
+      state.combat.digDeep = false;
+      state.combat.dbnoActive = false;
+      state.combat.largeForm = false;
+      state.combat.timers = { largeFormSec: 0, digDeepSec: 0, dbnoSec: 0, braceUpTempSec: 0 };
+
+      saveState();
+      renderAll();
+      showToast('🌙 Long Rest Complete', `HP (${effectiveMax}/${effectiveMax}), Moxie, Luck, Hill's Tumble & all 1/LR features restored!`, 'jade');
+    }
+
+    /* =========================================================================
+       11. CUSTOM ENTRY MODAL (+ WEAPON / + FEATURE / + ITEM)
+       ========================================================================= */
+    function openCustomModal(type) {
+      customModalContext = type;
+      const modal = document.getElementById('custom-modal');
+      const title = document.getElementById('custom-modal-title');
+      const fields = document.getElementById('custom-modal-fields');
+
+      if (type === 'weapon') {
+        title.textContent = '⚔️ Add Custom Weapon / Attack';
+        fields.innerHTML = `
+          <div><label class="font-display font-bold text-ink">Name</label><input id="cm-name" type="text" placeholder="e.g., Silver Knuckles" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="font-display font-bold text-ink">Reach / Range</label><input id="cm-reach" type="text" value="5 ft. Reach" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+            <div><label class="font-display font-bold text-ink">To Hit Bonus</label><input id="cm-hit" type="number" value="9" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="font-display font-bold text-ink">Damage</label><input id="cm-dmg" type="text" value="1d10+5" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+            <div><label class="font-display font-bold text-ink">Damage Type</label><input id="cm-type" type="text" value="Bludgeoning or Force" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          </div>
+          <div><label class="font-display font-bold text-ink">Effect Duration</label><input id="cm-dur" type="text" value="Instant" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          <div><label class="font-display font-bold text-ink">Properties &amp; Notes</label><textarea id="cm-notes" rows="2" placeholder="Mastery, special rules..." class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink"></textarea></div>
+        `;
+      } else if (type === 'feature') {
+        title.textContent = '⚡ Add Custom Feature / Boon';
+        fields.innerHTML = `
+          <div><label class="font-display font-bold text-ink">Feature Name</label><input id="cm-name" type="text" placeholder="e.g., Waterdeep Faction Boon" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="font-display font-bold text-ink">Action Economy</label>
+              <select id="cm-cat" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink">
+                <option value="action">Action</option>
+                <option value="bonus">Bonus Action</option>
+                <option value="reaction">Reaction</option>
+                <option value="special" selected>Special &amp; Passive</option>
+              </select>
+            </div>
+            <div><label class="font-display font-bold text-ink">Cost / Recharge</label><input id="cm-cost" type="text" value="1 / Long Rest" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          </div>
+          <div><label class="font-display font-bold text-ink">Duration</label><input id="cm-dur" type="text" value="1 Minute" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          <div><label class="font-display font-bold text-ink">Rules Text</label><textarea id="cm-notes" rows="3" placeholder="Describe mechanical effect..." class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink"></textarea></div>
+        `;
+      } else {
+        title.textContent = '🎒 Add Equipment / Loot Item';
+        fields.innerHTML = `
+          <div><label class="font-display font-bold text-ink">Item Name</label><input id="cm-name" type="text" placeholder="e.g., Potion of Hill Giant Strength" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="font-display font-bold text-ink">Tags / Weight</label><input id="cm-tag" type="text" value="Consumable • 0.5 lb." class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+            <div><label class="font-display font-bold text-ink">Duration</label><input id="cm-dur" type="text" value="1 Hour" class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink" /></div>
+          </div>
+          <div><label class="font-display font-bold text-ink">Mechanical Effect</label><textarea id="cm-notes" rows="3" placeholder="Describe item rules..." class="w-full mt-1 bg-vellum-light border border-brass-dark rounded-lg px-2.5 py-1.5 text-ink"></textarea></div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeCustomModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+      customModalContext = null;
+    }
+
+    function saveCustomEntry() {
+      const name = (document.getElementById('cm-name')?.value || '').trim();
+      if (!name) {
+        showToast('Name Required', 'Please enter a name for this entry.', 'wax');
+        return;
+      }
+
+      if (customModalContext === 'weapon') {
+        state.weapons.push({
+          id: 'cw_' + Date.now(),
+          name,
+          reach: document.getElementById('cm-reach').value.trim() || '5 ft. Reach',
+          toHit: parseInt(document.getElementById('cm-hit').value, 10) || 9,
+          damageDice: document.getElementById('cm-dmg').value.trim() || '1d10+5',
+          damageType: document.getElementById('cm-type').value.trim() || 'Bludgeoning or Force',
+          duration: document.getElementById('cm-dur').value.trim() || 'Instant',
+          tags: ['Custom'],
+          notes: document.getElementById('cm-notes').value.trim() || 'Custom weapon entry.',
+          isCustom: true
+        });
+      } else if (customModalContext === 'feature') {
+        state.features.unshift({
+          id: 'cf_' + Date.now(),
+          name,
+          category: document.getElementById('cm-cat').value,
+          cost: document.getElementById('cm-cost').value.trim() || 'Special',
+          duration: document.getElementById('cm-dur').value.trim() || 'Instant',
+          summary: document.getElementById('cm-notes').value.trim() || 'Custom feature.',
+          isCustom: true
+        });
+      } else if (customModalContext === 'item') {
+        state.gear.unshift({
+          id: 'cg_' + Date.now(),
+          name,
+          tag: document.getElementById('cm-tag').value.trim() || 'Custom Gear',
+          duration: document.getElementById('cm-dur').value.trim() || 'Passive',
+          desc: document.getElementById('cm-notes').value.trim() || 'Custom item.',
+          isCustom: true
+        });
+      }
+
+      saveState();
+      renderAll();
+      closeCustomModal();
+      showToast('✨ Added to Ledger', `"${name}" saved to Yad Armhand's sheet.`, 'jade');
+    }
+
+    function deleteCustomEntry(collectionKey, id) {
+      state[collectionKey] = state[collectionKey].filter(entry => entry.id !== id);
+      saveState();
+      renderAll();
+      showToast('Entry Removed', 'Custom entry deleted from ledger.', 'brass');
+    }
+
+    /* =========================================================================
+       12. JSON SAVE / LOAD & RESET MANAGER (CROSS-DEVICE & GOOGLE SITES)
+       ========================================================================= */
+    function openJsonModal() {
+      const textarea = document.getElementById('json-textarea');
+      textarea.value = JSON.stringify(state, null, 2);
+      renderResetConfirmBtn();
+      document.getElementById('json-modal').classList.remove('hidden');
+    }
+
+    function closeJsonModal() {
+      document.getElementById('json-modal').classList.add('hidden');
+    }
+
+    function downloadJsonSave() {
+      const jsonStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `yad_armhand_save_${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📜 JSON Save Downloaded', `Exported yad_armhand_save_${dateTag}.json for backup or phone transfer.`, 'jade');
+    }
+
+    function copyJsonSave() {
+      const textarea = document.getElementById('json-textarea');
+      textarea.value = JSON.stringify(state, null, 2);
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('📋 Copied to Clipboard', 'Full character JSON copied! Paste it into a note or another device.', 'jade');
+      } catch (err) {
+        showToast('Copy Ready', 'Select the text in the box and copy it manually.', 'brass');
+      }
+    }
+
+    function handleJsonFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('json-textarea').value = e.target.result;
+        importPastedJson();
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function importPastedJson() {
+      const raw = document.getElementById('json-textarea').value.trim();
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.hp || !parsed.resources || !parsed.combat) {
+          throw new Error('Invalid Yad Armhand save format');
+        }
+        state = {
+          ...deepClone(DEFAULT_STATE),
+          ...parsed,
+          hp: normalizeHpState(parsed.hp),
+          combat: {
+            ...DEFAULT_STATE.combat,
+            ...(parsed.combat || {}),
+            timers: {
+              ...DEFAULT_STATE.combat.timers,
+              ...((parsed.combat && parsed.combat.timers) || {})
+            }
+          },
+          resources: { ...DEFAULT_STATE.resources, ...(parsed.resources || {}) },
+          recharges: { ...DEFAULT_STATE.recharges, ...(parsed.recharges || {}) },
+          ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) }
+        };
+        saveState();
+        renderAll();
+        closeJsonModal();
+        showToast('📂 Save Loaded!', 'Yad Armhand’s HP, Max HP, resources, timers, and notes have been restored.', 'jade');
+      } catch (err) {
+        showToast('Invalid JSON File', 'Could not parse save data. Make sure you pasted a valid Yad Armhand JSON save.', 'wax');
+      }
+    }
+
+    function renderResetConfirmBtn() {
+      const wrap = document.getElementById('reset-confirm-wrapper');
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <button type="button" onclick="armResetConfirm()" class="px-3 py-1.5 rounded-xl bg-wax/15 hover:bg-wax/25 text-wax border border-wax/40 text-xs font-display font-bold transition">
+          Reset Sheet to Defaults
+        </button>
+      `;
+    }
+
+    function armResetConfirm() {
+      const wrap = document.getElementById('reset-confirm-wrapper');
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="confirmResetToDefault()" class="px-3 py-1.5 rounded-xl wax-seal-btn text-xs font-bold">
+            Confirm Wipe &amp; Reset
+          </button>
+          <button type="button" onclick="renderResetConfirmBtn()" class="px-2.5 py-1.5 rounded-xl bg-vellum-deep text-ink text-xs font-bold border border-brass-dark">
+            Keep
+          </button>
+        </div>
+      `;
+    }
+
+    function confirmResetToDefault() {
+      state = deepClone(DEFAULT_STATE);
+      state.ui.battleStatesOpen = window.innerWidth > 820;
+      saveState();
+      renderAll();
+      closeJsonModal();
+      showToast('Ledger Reset', 'Restored Yad Armhand to clean Level 10 defaults.', 'brass');
+    }
+
+    /* =========================================================================
+       13. BOOTSTRAP ON LOAD
+       ========================================================================= */
+    window.addEventListener('resize', syncLayoutViews);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncLayoutViews();
+      setFeatureFilter('all');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
