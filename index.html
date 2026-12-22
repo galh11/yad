@@ -733,12 +733,20 @@
               </button>
             </div>
 
-            <!-- 4 Additional 1/SR & 1/LR Checkboxes -->
+            <!-- 5 Additional 1/SR & 1/LR Checkboxes -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <label class="parchment-subcard rounded-xl p-2.5 flex items-center justify-between cursor-pointer select-none">
                 <div class="flex items-center gap-2">
                   <input id="chk-swaggerStreak" type="checkbox" onchange="toggleRecharge('swaggerStreak')" class="w-4 h-4 rounded accent-wax" />
                   <span class="font-display text-xs font-bold text-ink">Swagger Streak</span>
+                </div>
+                <span class="px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/SR</span>
+              </label>
+
+              <label class="parchment-subcard rounded-xl p-2.5 flex items-center justify-between cursor-pointer select-none">
+                <div class="flex items-center gap-2">
+                  <input id="chk-guardedMind" type="checkbox" onchange="toggleRecharge('guardedMind')" class="w-4 h-4 rounded accent-wax" />
+                  <span class="font-display text-xs font-bold text-ink">Guarded Mind (INT/WIS/CHA)</span>
                 </div>
                 <span class="px-1.5 py-0.5 text-[10px] num-tab font-bold rounded bg-iron-900 text-brass-light">1/SR</span>
               </label>
@@ -950,8 +958,9 @@
               <ul class="list-disc pl-4 space-y-1 text-ink">
                 <li><strong>Athlete (Lv. 4 ASI):</strong> +1 STR, <strong>35 ft. Climb Speed</strong>, <strong>Hop Up</strong> (stand from Prone with 5 ft. movement), and <strong>Jumping</strong> (running Long/High Jump after 5 ft. — <strong>Long: 40 ft. run / 20 ft. stand; High: 16 ft. run / 8 ft. stand</strong> with Unmatched Athlete). <span class="font-semibold text-ink-muted">[⏳ Passive]</span></li>
                 <li><strong>Ability Score Improvement (Lv. 8):</strong> +2 STR (reaching 20 STR).</li>
+                <li><strong>Mage Slayer (PHB-2024, pg. 205):</strong> +1 DEX (reaching 13 DEX), <strong>Concentration Breaker</strong> (creatures you damage have Disadvantage on Concentration saves), and <strong>Guarded Mind</strong> (No Action, 1/SR: turn a failed INT, WIS, or CHA saving throw into a success). <span class="font-semibold text-wax">[⏳ Passive / 1/SR]</span></li>
                 <li><strong>Lucky (Wayfarer Origin Feat):</strong> 4 Luck Points/LR (Adv on D20 Test or Disadv on enemy attack roll). <span class="font-semibold text-wax">[⏳ Instant]</span></li>
-                <li><strong>Point Buy &amp; Adjustments:</strong> Base STR 15 (+2 Lv8, +1 Athlete, +2 Other = 20), DEX 12, CON 15 (+1 Other = 16), INT 8, WIS 13, CHA 8 (+3 Wayfarer, −3 Other = 8).</li>
+                <li><strong>Point Buy &amp; Adjustments:</strong> Base STR 15 (+2 Lv8, +1 Athlete, +2 Other = 20), DEX 12 (+1 Mage Slayer = 13), CON 15 (+1 Other = 16), INT 8, WIS 13, CHA 8 (+3 Wayfarer, −3 Other = 8).</li>
               </ul>
             </div>
           </div>
@@ -1242,6 +1251,7 @@
       recharges: {
         bloodiedButUnbowed: false,
         swaggerStreak: false,
+        guardedMind: false,
         largeForm: false,
         digDeep: false,
         shakeItOff: false,
@@ -1256,7 +1266,7 @@
       },
       abilities: [
         { key: 'STR', name: 'Strength', score: 20, mod: 5, saveBonus: 10, saveProf: true, note: 'Base 15 +2 Lv8 ASI +1 Athlete +2 Other' },
-        { key: 'DEX', name: 'Dexterity', score: 12, mod: 1, saveBonus: 2, saveProf: false, note: 'Base 12 (+2 Half Cover when Grappling)' },
+        { key: 'DEX', name: 'Dexterity', score: 13, mod: 1, saveBonus: 2, saveProf: false, note: 'Base 12 +1 Mage Slayer (+2 Half Cover when Grappling)' },
         { key: 'CON', name: 'Constitution', score: 16, mod: 3, saveBonus: 8, saveProf: true, note: 'Base 15 +1 Other' },
         { key: 'INT', name: 'Intelligence', score: 8, mod: -1, saveBonus: 0, saveProf: false, note: 'Base 8' },
         { key: 'WIS', name: 'Wisdom', score: 13, mod: 1, saveBonus: 2, saveProf: false, note: 'Base 13' },
@@ -1490,6 +1500,22 @@
           summary: 'Spend 1 Luck Point to give yourself Advantage on a d20 roll for a D20 Test, or impose Disadvantage on an attack roll against you.'
         },
         {
+          id: 'f-mage-slayer-conc',
+          name: 'Mage Slayer: Concentration Breaker',
+          category: 'special',
+          cost: 'Passive',
+          duration: 'Instant (Concentration Save)',
+          summary: 'When you damage a creature that is concentrating, it has Disadvantage on the saving throw it makes to maintain Concentration.'
+        },
+        {
+          id: 'f-mage-slayer-mind',
+          name: 'Mage Slayer: Guarded Mind',
+          category: 'special',
+          cost: '1 / Short Rest (No Action)',
+          duration: 'Instant (Failed Mental Save)',
+          summary: 'If you fail an Intelligence, Wisdom, or Charisma saving throw, you can cause yourself to succeed instead. Recharges on a Short or Long Rest.'
+        },
+        {
           id: 'f-pillar-hop',
           name: 'Pillar Breaker & Hop Up',
           category: 'special',
@@ -1632,13 +1658,36 @@
       return Math.floor(getEffectiveMaxHp(hpObj) / 2);
     }
 
+    function migrateBuildUpgrades(st) {
+      // Automatically apply Mage Slayer feat upgrades to existing saved ledgers without overwriting live HP/resources
+      if (Array.isArray(st.abilities)) {
+        const dex = st.abilities.find(a => a.key === 'DEX');
+        if (dex && dex.score === 12 && !(dex.note || '').includes('Mage Slayer')) {
+          dex.score = 13;
+          dex.note = 'Base 12 +1 Mage Slayer (+2 Half Cover when Grappling)';
+        }
+      }
+      if (st.recharges && st.recharges.guardedMind === undefined) {
+        st.recharges.guardedMind = false;
+      }
+      if (Array.isArray(st.features)) {
+        ['f-mage-slayer-conc', 'f-mage-slayer-mind'].forEach(id => {
+          if (!st.features.some(f => f.id === id)) {
+            const defFeat = DEFAULT_STATE.features.find(f => f.id === id);
+            if (defFeat) st.features.push(structuredClone(defFeat));
+          }
+        });
+      }
+      return st;
+    }
+
     function loadState() {
       try {
         const raw = safeStorageGet(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         const mergedHp = normalizeHpState({ ...DEFAULT_STATE.hp, ...(parsed.hp || {}) });
-        return {
+        return migrateBuildUpgrades({
           ...structuredClone(DEFAULT_STATE),
           ...parsed,
           hp: mergedHp,
@@ -1650,7 +1699,7 @@
           resources: { ...DEFAULT_STATE.resources, ...(parsed.resources || {}) },
           recharges: { ...DEFAULT_STATE.recharges, ...(parsed.recharges || {}) },
           ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) }
-        };
+        });
       } catch (e) {
         return structuredClone(DEFAULT_STATE);
       }
@@ -2142,7 +2191,7 @@
 
       if (type === 'short') {
         title.textContent = '🔥 Take a Short Rest';
-        desc.innerHTML = `Restores all <strong>6 Moxie Points</strong>, recharges <strong>Bloodied But Unbowed</strong> and <strong>Swagger Streak</strong>, and clears Temp HP from Bloodied But Unbowed or expired 10-minute timers. Spend Hit Dice manually using the <code>−/+</code> buttons in the header.`;
+        desc.innerHTML = `Restores all <strong>6 Moxie Points</strong>, recharges <strong>Bloodied But Unbowed</strong>, <strong>Swagger Streak</strong>, and <strong>Guarded Mind</strong>, and clears Temp HP from Bloodied But Unbowed or expired 10-minute timers. Spend Hit Dice manually using the <code>−/+</code> buttons in the header.`;
         btn.onclick = () => executeRest('short');
       } else {
         title.textContent = '🌙 Take a Long Rest';
@@ -2160,6 +2209,7 @@
       state.resources.moxieCurrent = state.resources.moxieMax;
       state.recharges.bloodiedButUnbowed = false;
       state.recharges.swaggerStreak = false;
+      state.recharges.guardedMind = false;
       state.combat.digDeep = false;
       state.combat.dbnoActive = false;
       state.combat.timers.digDeepSec = 0;
@@ -2237,7 +2287,7 @@
           throw new Error('Invalid save format');
         }
         const mergedHp = normalizeHpState({ ...DEFAULT_STATE.hp, ...parsed.hp });
-        state = {
+        state = migrateBuildUpgrades({
           ...structuredClone(DEFAULT_STATE),
           ...parsed,
           hp: mergedHp,
@@ -2249,7 +2299,7 @@
           resources: { ...DEFAULT_STATE.resources, ...(parsed.resources || {}) },
           recharges: { ...DEFAULT_STATE.recharges, ...(parsed.recharges || {}) },
           ui: { ...DEFAULT_STATE.ui, ...(parsed.ui || {}) }
-        };
+        });
         saveState();
         renderAll();
         closeJsonModal();
